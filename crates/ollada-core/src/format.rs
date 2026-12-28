@@ -84,4 +84,23 @@ mod tests {
         assert_eq!(Format::of(Path::new("notes.txt")), None);
         assert_eq!(Format::of(Path::new("png")), None);
     }
+
+    /// The packages register the images Ollada opens by hand, in their own formats.
+    #[test]
+    fn the_windows_installer_registers_every_extension() {
+        let script = include_str!("../../../packaging/windows/ollada.iss");
+        let mut registered: Vec<&str> = script
+            .lines()
+            .filter_map(|line| {
+                line.split_once("Software\\Classes\\.")?
+                    .1
+                    .split('\\')
+                    .next()
+            })
+            .collect();
+        let mut expected = Format::ALL.map(Format::extensions).concat();
+        registered.sort_unstable();
+        expected.sort_unstable();
+        assert_eq!(registered, expected);
+    }
 }

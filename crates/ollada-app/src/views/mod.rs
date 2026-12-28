@@ -21,6 +21,7 @@ mod stage;
 mod status_bar;
 mod thumbnails;
 mod title_bar;
+mod update;
 mod widgets;
 
 pub use root::AppView;

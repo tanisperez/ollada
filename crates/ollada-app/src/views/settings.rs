@@ -177,6 +177,9 @@ impl AppView {
         change(&mut self.settings);
         theme::apply_settings(cx, &self.settings);
         telaio_ui::ThemeChoice::from(self.settings.theme).apply(Some(window), cx);
+        let check = self.settings.check_updates;
+        self.updater
+            .update(cx, |updater, cx| updater.set_check_setting(check, cx));
         if self.settings.color_profile != color {
             self.reset_thumbnails(cx);
         }
@@ -534,13 +537,28 @@ impl AppView {
             &mono,
             logo(ABOUT_ICON).into_any_element(),
         );
-        vec![
-            header,
+        let mut sections = vec![header];
+        if self.updater.read(cx).enabled() {
+            let check = self.toggle("check-updates", self.settings.check_updates, cx, |s, on| {
+                s.check_updates = on
+            });
+            let now = SecondaryButton::new("check-now", t!("about.check_now"))
+                .icon(IconName::RefreshCw)
+                .on_click(cx.listener(|view, _, window, cx| view.check_for_updates(window, cx)));
+            sections.push(
+                section(Some(t!("about.updates").into()))
+                    .child(LabeledRow::new(t!("about.check"), check))
+                    .child(LabeledRow::new(t!("about.look"), now))
+                    .into_any_element(),
+            );
+        }
+        sections.push(
             div()
                 .text_color(palette.fg_muted)
                 .child(t!("about.detail"))
                 .into_any_element(),
-        ]
+        );
+        sections
     }
 
     /// A switch that sets one field.

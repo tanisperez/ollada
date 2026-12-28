@@ -11,6 +11,7 @@ use gpui_kit::prelude::*;
 use gpui_kit::*;
 use ollada_core::{Edit, Gallery, Handle, Ratio, Rect, Turn, Zoom};
 use ollada_image::{Folder, Info};
+use telaio_app::update::Updater;
 use telaio_app::window::WindowCorners as _;
 use telaio_ui::components::{SliderState, WorkspaceSwitcherState};
 
@@ -147,6 +148,7 @@ pub struct AppView {
     pub(super) zoom_slider: Entity<SliderState>,
     pub(super) grid_slider: Entity<SliderState>,
     pub(super) settings_page: SettingsPage,
+    pub(super) updater: Entity<Updater>,
     title: String,
     _window: [Subscription; 2],
 }
@@ -219,6 +221,7 @@ impl AppView {
             zoom_slider: Self::new_zoom_slider(window, cx),
             grid_slider: Self::new_grid_slider(settings.grid_size, window, cx),
             settings_page: SettingsPage::default(),
+            updater: Self::new_updater(settings.check_updates, cx),
             title: String::new(),
             _window: [activation, bounds],
             settings,

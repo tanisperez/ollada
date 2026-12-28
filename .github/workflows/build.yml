@@ -17,6 +17,15 @@ jobs:
           components: rustfmt
       - run: cargo fmt --all -- --check
 
+  site:
+    name: website and install script
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 site/docs-src/build.py
+      - run: shellcheck site/install.sh packaging/linux/*.sh site/screenshots/*.sh
+      - run: packaging/linux/test-install.sh
+
   build:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
@@ -68,6 +77,18 @@ jobs:
 
       - name: Clippy
         run: cargo clippy --release --all-targets --target ${{ matrix.target }} -- -D warnings
+
+      # So a mistake in the script shows before a release does.
+      - name: Compile the Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $exe = "$PWD\target\${{ matrix.target }}\release\ollada.exe"
+          packaging\windows\merge-manifest.ps1 $exe
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
+          & $iscc /Q "/DAppVersion=0.0.0" "/DSourceExe=$exe" "/DOutputDir=$PWD\target\setup" packaging\windows\ollada.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7

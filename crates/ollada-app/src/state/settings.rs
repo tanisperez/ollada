@@ -197,6 +197,8 @@ pub struct Settings {
     pub grid_size: f32,
     #[serde(serialize_with = "sorting")]
     pub sort: Sorting,
+    /// Whether Ollada looks for a new version, in the builds with the updater.
+    pub check_updates: bool,
     pub log_level: LogLevel,
 }
 
@@ -227,6 +229,7 @@ impl Default for Settings {
             show_film: true,
             grid_size: 210.0,
             sort: Sorting::default(),
+            check_updates: true,
             log_level: LogLevel::default(),
         }
     }
@@ -329,6 +332,7 @@ fn parse_settings(content: &str) -> Settings {
     set(&mut s.show_film, flag("show_film"));
     set(&mut s.grid_size, number("grid_size", GRID_SIZE_RANGE));
     set(&mut s.sort, text("sort").and_then(parse_sorting));
+    set(&mut s.check_updates, flag("check_updates"));
     set(
         &mut s.log_level,
         text("log_level").and_then(LogLevel::parse),
@@ -374,6 +378,7 @@ mod tests {
                 key: SortKey::Modified,
                 descending: true,
             },
+            check_updates: false,
             log_level: LogLevel::Debug,
         };
         write_settings(dir.path(), &settings);

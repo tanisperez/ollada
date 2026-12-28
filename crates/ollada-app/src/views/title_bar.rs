@@ -64,6 +64,7 @@ impl AppView {
                         .child(divider(16.0, &palette).ml(px(8.0)).mr(px(4.0)))
                         .child(no_drag(self.render_switcher(&palette, cx)))
                         .child(div().flex_1())
+                        .children(self.render_update_button(cx).map(no_drag))
                         .when(!empty || self.folder.is_some(), |bar| {
                             bar.child(no_drag(self.render_modes(cx)))
                                 .child(div().w(px(4.0)))

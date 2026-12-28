@@ -271,7 +271,27 @@ _version: 2
   gl: "As teclas da imaxe funcionan mentres non se escribe nun campo."
   it: "I tasti dell'immagine funzionano quando non si scrive in un campo."
 "about.detail":
-  en: "A light image viewer. It sends nothing to the internet."
-  es: "Un visor de imágenes ligero. No envía nada a internet."
-  gl: "Un visor de imaxes lixeiro. Non envía nada a internet."
-  it: "Un visualizzatore di immagini leggero. Non invia nulla a internet."
+  en: "A light image viewer. Your images stay on your computer: on its own it only connects to GitHub, to look for a new version, and only in builds with the updater."
+  es: "Un visor de imágenes ligero. Tus imágenes se quedan en tu equipo: por su cuenta solo se conecta a GitHub para buscar una versión nueva, y solo en las compilaciones con el actualizador."
+  gl: "Un visor de imaxes lixeiro. As túas imaxes quedan no teu equipo: pola súa conta só se conecta a GitHub para buscar unha versión nova, e só nas compilacións co actualizador."
+  it: "Un visualizzatore di immagini leggero. Le tue immagini restano sul tuo computer: da solo si collega solo a GitHub, per cercare una nuova versione, e solo nelle build con l'aggiornamento."
+"about.updates":
+  en: "Updates"
+  es: "Actualizaciones"
+  gl: "Actualizacións"
+  it: "Aggiornamenti"
+"about.check":
+  en: "Check when it opens"
+  es: "Comprobar al abrir"
+  gl: "Comprobar ao abrir"
+  it: "Controlla all'apertura"
+"about.look":
+  en: "Look for a new version"
+  es: "Buscar una versión nueva"
+  gl: "Buscar unha versión nova"
+  it: "Cerca una nuova versione"
+"about.check_now":
+  en: "Check now"
+  es: "Comprobar ahora"
+  gl: "Comprobar agora"
+  it: "Controlla ora"

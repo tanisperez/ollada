@@ -11,5 +11,6 @@ pub mod locale;
 pub mod recents;
 pub mod settings;
 pub mod strip;
+pub mod update;
 pub mod wheel;
 pub mod window;

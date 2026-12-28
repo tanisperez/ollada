@@ -65,3 +65,18 @@ image, a new name, or what went to the trash.
 
 gpui copies only text on Wayland, so pixels and files go through `arboard`. Over the image, `Ctrl+C`
 copies its pixels with its changes. In the grid it copies the files.
+
+## The updater
+
+`state/update.rs` holds who Ollada is for `telaio-update`, and `views/update.rs` puts its button in the
+title bar. It exists only in the builds of the releases (`OLLADA_UPDATER=github`). A restart with
+changes that are not saved asks first.
+
+## Files Ollada writes
+
+| File | Where | What |
+| --- | --- | --- |
+| `settings.toml` | config folder (`~/.config/ollada`, `%APPDATA%\ollada`) | every setting |
+| `recents.toml` | config folder | the last 20 folders |
+| `window.toml` | config folder | the size of the window and whether it was maximized |
+| `ollada.log` | `~/.local/state/ollada`, `%LOCALAPPDATA%\Ollada\logs` | the log, rotated at 5 MB, 10 files |
