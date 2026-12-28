@@ -1,0 +1,46 @@
+title: Command line and files
+description: Opening images with Ollada from a terminal, and where it keeps its settings and its log.
+---
+<h1>Command line and files</h1>
+<p class="lead">The command is <code>ollada</code>, followed by what to open.</p>
+
+```shell
+$ ollada beach.jpg
+$ ollada ~/Pictures
+$ ollada *.png
+```
+<div class="table"><table>
+    <thead><tr><th>Given</th><th>What it opens</th></tr></thead>
+    <tbody>
+        <tr><td>An image</td><td>That image, with the others of its folder.</td></tr>
+        <tr><td>Several images</td><td>Only those.</td></tr>
+        <tr><td>A folder</td><td>Its images. With several paths, the first folder wins.</td></tr>
+        <tr><td>Nothing</td><td>The window, empty.</td></tr>
+    </tbody>
+</table></div>
+
+<h2>Options</h2>
+<div class="table"><table>
+    <thead><tr><th>Option</th><th>What it does</th></tr></thead>
+    <tbody>
+        <tr><td><code>-h</code>, <code>--help</code></td><td>Prints the usage and exits.</td></tr>
+        <tr><td><code>-V</code>, <code>--version</code></td><td>Prints the version and exits.</td></tr>
+        <tr><td><code>--</code></td><td>What follows are paths, even if they start with a dash.</td></tr>
+    </tbody>
+</table></div>
+<p>Any other option is an error, with exit code 2.</p>
+<p>The environment variable <code>OLLADA_LOG</code> sets the log level of one run: <code>off</code>, <code>error</code>, <code>warn</code>, <code>info</code>, <code>debug</code> or <code>trace</code>.</p>
+
+<h2>Files</h2>
+<p>In <code>~/.config/ollada</code> on Linux and <code>%APPDATA%\ollada</code> on Windows:</p>
+<div class="table"><table>
+    <thead><tr><th>File</th><th>What it has</th></tr></thead>
+    <tbody>
+        <tr><td><code>settings.toml</code></td><td>The <a href="settings.html">settings</a>.</td></tr>
+        <tr><td><code>recents.toml</code></td><td>The last folders.</td></tr>
+        <tr><td><code>window.toml</code></td><td>The size of the window.</td></tr>
+    </tbody>
+</table></div>
+
+<h2 id="log-file">Log file</h2>
+<p><code>~/.local/state/ollada/ollada.log</code> on Linux and <code>%LOCALAPPDATA%\Ollada\logs\ollada.log</code> on Windows.</p>

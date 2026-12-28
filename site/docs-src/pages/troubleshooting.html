@@ -1,0 +1,29 @@
+title: Troubleshooting
+description: What to do when an image does not open or Ollada does not start.
+---
+<h1>Troubleshooting</h1>
+<p class="lead">Most problems leave a trace in the <a href="command-line.html#log-file">log file</a>. This shows more detail:</p>
+```shell
+$ OLLADA_LOG=debug ollada
+```
+
+<h2>An image cannot be shown</h2>
+<p>The window says why: a <a href="formats.html">format</a> Ollada does not know, or an incomplete or damaged file. The other images of the folder still open.</p>
+
+<h2>A photo does not show in the grid</h2>
+<p>The grid only shows the files with one of <a href="formats.html">these extensions</a>. The names that start with a dot are left out.</p>
+
+<h2>The colors differ from another viewer</h2>
+<p>Ollada applies the color profile of the photo, and some viewers do not. To compare, <a href="settings.html#image"><strong>Use the color profile</strong></a> turns it off.</p>
+
+<h2>The wheel changes the image instead of zooming</h2>
+<p><a href="settings.html#image"><strong>Mouse wheel</strong></a> chooses what it does.</p>
+
+<h2>Editing is disabled</h2>
+<p>The image is a drawing or an animation. See <a href="editing.html">Editing</a>.</p>
+
+<h2>Ollada does not start on Linux</h2>
+<p>It needs a Wayland or X11 session and a graphics driver with Vulkan. Running <code>ollada</code> from a terminal shows the error.</p>
+
+<h2>Reporting a problem</h2>
+<p>With an issue on <a href="https://github.com/tanisperez/ollada/issues">GitHub</a> that has the system, the version (<code>ollada --version</code>) and the end of the log file.</p>

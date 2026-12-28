@@ -1,0 +1,72 @@
+title: Settings
+description: Every setting of Ollada, its default, and the settings.toml file.
+---
+<h1>Settings</h1>
+<p class="lead"><kbd>Ctrl</kbd> <kbd>,</kbd> opens the settings. Every change applies at once and is saved to <code>settings.toml</code>. <strong>Reset</strong> restores the defaults.</p>
+
+<div class="shot">
+    <img class="light" src="../img/settings-light.webp" width="1800" height="1125" loading="lazy" alt="The settings of the image: the zoom it opens with, the mouse wheel and the background.">
+    <img class="dark" src="../img/settings-dark.webp" width="1800" height="1125" loading="lazy" alt="The settings of the image: the zoom it opens with, the mouse wheel and the background.">
+</div>
+
+<h2 id="appearance">Appearance</h2>
+<div class="table"><table>
+    <thead><tr><th>Setting</th><th>Default</th><th>What it does</th><th>Key in the file</th></tr></thead>
+    <tbody>
+        <tr><td>Mode</td><td>System</td><td>Light, dark, or the one of the system.</td><td><code>theme</code>: <code>system</code>, <code>light</code>, <code>dark</code></td></tr>
+        <tr><td>Color theme</td><td>Graphite</td><td>Blue Moon, Indigo or Graphite. The grays of Graphite do not tint how a photo looks.</td><td><code>color_theme</code>: <code>blue_moon</code>, <code>indigo</code>, <code>graphite</code></td></tr>
+        <tr><td>Language</td><td>Automatic</td><td>English, Spanish, Galician or Italian.</td><td><code>language</code>: <code>auto</code>, <code>en</code>, <code>es</code>, <code>gl</code>, <code>it</code></td></tr>
+        <tr><td>Font</td><td>Geist</td><td>Any font of the system.</td><td><code>ui_font</code></td></tr>
+        <tr><td>Font size</td><td>13</td><td>From 11 to 16.</td><td><code>ui_font_size</code></td></tr>
+        <tr><td>Rounded corners in the window</td><td>On</td><td>Linux only.</td><td><code>rounded_corners</code></td></tr>
+    </tbody>
+</table></div>
+
+<h2 id="image">Image</h2>
+<div class="table"><table>
+    <thead><tr><th>Setting</th><th>Default</th><th>What it does</th><th>Key in the file</th></tr></thead>
+    <tbody>
+        <tr><td>When an image opens</td><td>Fit</td><td>Fit, actual size, or the zoom of the image before.</td><td><code>open_zoom</code>: <code>fit</code>, <code>actual</code>, <code>keep</code></td></tr>
+        <tr><td>Enlarge small images</td><td>Off</td><td>When fitting, an image smaller than the window grows to fill it.</td><td><code>enlarge_small</code></td></tr>
+        <tr><td>Mouse wheel</td><td>Zoom</td><td>Zoom, or change image. With <kbd>Ctrl</kbd> it does the opposite.</td><td><code>wheel</code>: <code>zoom</code>, <code>step</code></td></tr>
+        <tr><td>Background</td><td>Theme</td><td>What surrounds the image in the window. In full screen it is black.</td><td><code>background</code>: <code>theme</code>, <code>black</code>, <code>white</code></td></tr>
+        <tr><td>Checkerboard in transparent parts</td><td>On</td><td>Shows behind the PNG, WebP and SVG images with transparent parts.</td><td><code>checkerboard</code></td></tr>
+        <tr><td>Use the color profile</td><td>On</td><td>Applies the ICC profile of the photo. Without it, it is read as sRGB.</td><td><code>color_profile</code></td></tr>
+        <tr><td>Go back to the first image after the last</td><td>Off</td><td>Without it, the right arrow stops at the end of the folder.</td><td><code>wrap</code></td></tr>
+    </tbody>
+</table></div>
+
+<h2 id="slideshow">Slideshow</h2>
+<div class="table"><table>
+    <thead><tr><th>Setting</th><th>Default</th><th>What it does</th><th>Key in the file</th></tr></thead>
+    <tbody>
+        <tr><td>Time for each image</td><td>5 s</td><td>From 1 to 60 seconds.</td><td><code>slideshow_seconds</code></td></tr>
+        <tr><td>Repeat</td><td>On</td><td>At the end, the slideshow starts again.</td><td><code>slideshow_repeat</code></td></tr>
+        <tr><td>Show the name and the date</td><td>On</td><td>They show with the controls when the mouse moves.</td><td><code>slideshow_names</code></td></tr>
+    </tbody>
+</table></div>
+
+<h2 id="files">Files</h2>
+<div class="table"><table>
+    <thead><tr><th>Setting</th><th>Default</th><th>What it does</th><th>Key in the file</th></tr></thead>
+    <tbody>
+        <tr><td>JPEG quality</td><td>92</td><td>From 50 to 100, for <a href="editing.html#quality">cropping and resizing</a>.</td><td><code>jpeg_quality</code></td></tr>
+        <tr><td>Keep the data of the photo</td><td>On</td><td>The date, the camera and the place stay in the file when saving.</td><td><code>keep_data</code></td></tr>
+        <tr><td>Ask before moving to the trash</td><td>Off</td><td>Without asking, it can be undone with <kbd>Ctrl</kbd> <kbd>Z</kbd>.</td><td><code>confirm_trash</code></td></tr>
+    </tbody>
+</table></div>
+
+<h2 id="about">About</h2>
+<p>The version and, in the copies that <a href="installation.html#updates">update themselves</a>, the check for a new one (<code>check_updates</code>, on).</p>
+
+<h2>Only in the file</h2>
+<div class="table"><table>
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+    <tbody>
+        <tr><td><code>show_film</code></td><td>Shows the strip of thumbnails. <kbd>T</kbd> changes it.</td></tr>
+        <tr><td><code>grid_size</code></td><td>The width of the thumbnails of the grid, from 120 to 320. The slider of the status bar changes it.</td></tr>
+        <tr><td><code>sort</code></td><td>The order of the folder: <code>name</code>, <code>modified</code> or <code>size</code>, with <code>-</code> before it for the descending one.</td></tr>
+        <tr><td><code>log_level</code></td><td>How much goes to the <a href="command-line.html#log-file">log file</a>: <code>off</code>, <code>error</code>, <code>warn</code>, <code>info</code> (the default), <code>debug</code> or <code>trace</code>.</td></tr>
+    </tbody>
+</table></div>
+<p>A wrong value counts as its default, and the rest of the file is still read.</p>

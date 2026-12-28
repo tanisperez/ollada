@@ -1,0 +1,46 @@
+title: Editing
+description: Rotating, flipping, cropping, resizing and saving images in Ollada, and what each one does to the quality.
+---
+<h1>Editing</h1>
+<p class="lead">Ollada makes the changes a photo needs most. They show at once, and the file stays as it was until it is saved.</p>
+
+<div class="shot">
+    <img class="light" src="../img/crop-light.webp" width="1800" height="1125" loading="lazy" alt="The edit panel, with the frame of a crop over a photo of some dunes.">
+    <img class="dark" src="../img/crop-dark.webp" width="1800" height="1125" loading="lazy" alt="The edit panel, with the frame of a crop over a photo of some dunes.">
+</div>
+
+<h2>Rotate and flip</h2>
+<p><kbd>R</kbd> rotates to the right and <kbd>Shift</kbd> <kbd>R</kbd> to the left. <kbd>H</kbd> and <kbd>V</kbd> flip.</p>
+
+<h2>Crop</h2>
+<ol>
+    <li><kbd>E</kbd> opens the edit panel, and <strong>Crop</strong> puts a frame over the photo.</li>
+    <li>Its corners and its sides change it, and dragging inside moves it.</li>
+    <li>The proportions can be free, those of the photo, 1:1, 4:3, 3:2 or 16:9. On an upright photo they are upright too.</li>
+    <li><strong>Apply</strong> or <kbd>Enter</kbd> crops. <kbd>Esc</kbd> leaves it as it was.</li>
+</ol>
+
+<h2>Resize</h2>
+<p><strong>Resize</strong> asks for a width and a height in pixels, and tells about how much the file will take. With <strong>Keep the proportions</strong>, one follows the other.</p>
+
+<h2 id="saving">Saving</h2>
+<p>A photo with changes has a dot next to its name, and a notice with what has changed. The changes stay with each photo while others are viewed, so several can be edited before saving.</p>
+<ul>
+    <li><strong>Save</strong>, <kbd>Ctrl</kbd> <kbd>S</kbd>, writes over the file. The new file takes the place of the old one only when it is complete, so a power cut leaves one of the two, whole.</li>
+    <li><strong>Save as</strong>, <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd>, writes another file. Its extension chooses the format.</li>
+    <li><strong>Discard</strong> goes back to the photo as it is on the disk.</li>
+</ul>
+<p>Closing the window with changes asks what to do with them.</p>
+
+<h2 id="quality">Quality</h2>
+<div class="table"><table>
+    <thead><tr><th>Change</th><th>In a JPEG</th></tr></thead>
+    <tbody>
+        <tr><td>Only rotating and flipping</td><td>Loses nothing. The photo is not compressed again, only its orientation is written.</td></tr>
+        <tr><td>Cropping or resizing</td><td>The photo is compressed again, with <a href="settings.html#files">the quality of the settings</a>, 92 by default.</td></tr>
+    </tbody>
+</table></div>
+<p>The date, the camera, the place and the color profile stay in the file. <a href="settings.html#files">A setting</a> leaves the date, the camera and the place out, for photos to be shared.</p>
+
+<h2>What cannot be edited</h2>
+<p>Drawings (SVG) and animations. GIF and ICO images can be saved only in another format. See <a href="formats.html">Formats</a>.</p>

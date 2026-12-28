@@ -1,0 +1,21 @@
+# Ollada
+
+> Ollada is a light, native, open source image viewer for Linux and Windows. It opens a photo with the others of its folder, zooms to the pointer, shows the camera data, and rotates, flips, crops and resizes without touching the file until it is saved. It has full screen and a slideshow. No account, no telemetry; the images stay on the computer.
+
+Ollada is written in Rust on gpui, the GPU accelerated UI framework of the Zed editor. Ollada means a look, a glance, in Galician. The command is `ollada`. There is no version for macOS.
+
+## Website
+
+- [Home](https://ollada.tanis.codes/): features and screenshots.
+- [Download](https://ollada.tanis.codes/install.html): the Linux install script and binary, and the Windows installer and portable zip.
+
+## Documentation
+
+$docs
+
+## Project
+
+- [Source code on GitHub](https://github.com/tanisperez/ollada): the README covers building from source.
+- [Releases](https://github.com/tanisperez/ollada/releases): every download, with SHA-256 checksums.
+- [Issues](https://github.com/tanisperez/ollada/issues): bug reports and feature requests.
+- [Architecture](https://github.com/tanisperez/ollada/blob/main/docs/architecture.md): the crates and how an image is read.

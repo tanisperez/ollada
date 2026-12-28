@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ollada, a light image viewer for Linux and Windows</title>
+    <meta name="description" content="Ollada is a light, native, open source image viewer for Linux and Windows. It passes from photo to photo without waiting, zooms to the pointer, and rotates, crops and resizes without touching the file until it is saved.">
+    <meta name="author" content="Estanislao Pérez Nartallo">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fcfcfd" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)">
+    <link rel="canonical" href="https://ollada.tanis.codes/">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icon-512.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ollada">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Ollada, a light image viewer for Linux and Windows">
+    <meta property="og:description" content="Ollada is a light, native, open source image viewer for Linux and Windows. It passes from photo to photo without waiting, zooms to the pointer, and rotates, crops and resizes without touching the file until it is saved.">
+    <meta property="og:url" content="https://ollada.tanis.codes/">
+    <meta property="og:image" content="https://ollada.tanis.codes/img/og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Ollada window with a sunset over the sea, the other photos of the folder as a strip below, and the zoom in the status bar.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ollada, a light image viewer for Linux and Windows">
+    <meta name="twitter:description" content="Ollada is a light, native, open source image viewer for Linux and Windows. It passes from photo to photo without waiting, zooms to the pointer, and rotates, crops and resizes without touching the file until it is saved.">
+    <meta name="twitter:image" content="https://ollada.tanis.codes/img/og.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Ollada",
+        "description": "A light, native image viewer for Linux and Windows, with the folder as a grid, camera data, crop, resize and slideshow. No accounts, no telemetry.",
+        "url": "https://ollada.tanis.codes/",
+        "downloadUrl": "https://ollada.tanis.codes/install.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Linux, Windows",
+        "image": "https://ollada.tanis.codes/img/og.png",
+        "screenshot": "https://ollada.tanis.codes/img/hero-light.webp",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Estanislao Pérez Nartallo", "url": "https://tanis.codes" },
+        "sameAs": ["https://github.com/tanisperez/ollada"]
+    }
+    </script>
+    <link rel="preload" href="fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="./">
+                <img src="img/logo.svg" alt="" width="28" height="28">
+                Ollada
+            </a>
+            <nav class="nav" aria-label="Main">
+                <a class="nav-wide" href="./#features">Features</a>
+                <a href="install.html">Download</a>
+                <a href="docs/">Docs</a>
+                <a class="nav-github" href="https://github.com/tanisperez/ollada" aria-label="Ollada on GitHub">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                    <span>GitHub</span>
+                </a>
+                <button class="theme-toggle" type="button" aria-label="Dark theme" title="Switch between light and dark">
+                    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hero">
+            <div class="wrap">
+                <span class="eyebrow"><span class="pill">Open source</span> Free for everyone, Apache-2.0</span>
+                <h1>Your photos, <span class="accent">at a glance</span></h1>
+                <p class="lead">Ollada is a native image viewer for Linux and Windows. Open a photo and the next one is already waiting. Zoom, rotate, crop and resize, and no file changes until you save it.</p>
+                <div class="actions">
+                    <a class="btn btn-primary" href="install.html">Download Ollada</a>
+                    <a class="btn btn-secondary" href="https://github.com/tanisperez/ollada">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                        View on GitHub
+                    </a>
+                </div>
+                <p class="platforms"><span data-version hidden><a href="https://github.com/tanisperez/ollada/releases/latest">Version …</a> · </span>For Linux and Windows</p>
+
+                <div class="hero-shot">
+                    <div class="shot">
+                        <img class="light" src="img/hero-light.webp" width="1800" height="1125" fetchpriority="high"
+                            alt="The Ollada window with a sunset over the sea, the other photos of the folder as a strip below, and the zoom in the status bar.">
+                        <img class="dark" src="img/hero-dark.webp" width="1800" height="1125" fetchpriority="high"
+                            alt="The Ollada window with a sunset over the sea, the other photos of the folder as a strip below, and the zoom in the status bar.">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="highlights" aria-label="Highlights">
+            <div class="wrap">
+                <ul>
+                    <li><strong>Native, not a browser</strong><span>Written in Rust on gpui, the GPU accelerated UI framework behind the Zed editor.</span></li>
+                    <li><strong>The next one is ready</strong><span>While you look at a photo, the ones before and after it are already being read.</span></li>
+                    <li><strong>No photo is lost</strong><span>Changes wait until you save them, and deleting is moving to the trash. Both can be undone.</span></li>
+                    <li><strong>Yours to keep</strong><span>Open source under Apache-2.0. No account, no telemetry, your photos stay on your computer.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section" id="features">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="kicker">Features</span>
+                    <h2>The photo first, the rest when you ask</h2>
+                    <p>Nothing surrounds the image. What you need around it is one key away.</p>
+                </div>
+
+                <div class="features">
+                    <article class="feature">
+                        <div class="copy">
+                            <h3>The whole folder, one key away</h3>
+                            <div class="text">
+                                <p><kbd>Enter</kbd> goes from the photo to its folder and back. Sort it, change the size of the thumbnails, or go into another folder without leaving the window.</p>
+                                <ul class="checks">
+                                    <li>By name, by date or by size</li>
+                                    <li>Rename, copy or move to the trash, one photo or many</li>
+                                    <li>The last folders, and any path, with <kbd>Ctrl</kbd> <kbd>L</kbd></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="shot">
+                            <img class="light" src="img/browse-light.webp" width="1800" height="1125" loading="lazy"
+                                alt="The folder as a grid of photos, with its two folders above them.">
+                            <img class="dark" src="img/browse-dark.webp" width="1800" height="1125" loading="lazy"
+                                alt="The folder as a grid of photos, with its two folders above them.">
+                        </div>
+                    </article>
+
+                    <article class="feature">
+                        <div class="copy">
+                            <h3>Look as close as you want</h3>
+                            <div class="text">
+                                <p>The wheel zooms to the pointer, and a small map tells which part of the photo is on screen. <kbd>1</kbd> goes to the actual size, <kbd>0</kbd> back to the whole photo.</p>
+                                <ul class="checks">
+                                    <li>Two fingers on the touchpad move the photo</li>
+                                    <li>The color profile of the photo applied, so the colors are the right ones</li>
+                                    <li>A small image keeps its size, unless you say otherwise</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="shot">
+                            <img class="light" src="img/zoom-light.webp" width="1800" height="1125" loading="lazy"
+                                alt="A cove at 156%, with a small map of the part on screen in a corner.">
+                            <img class="dark" src="img/zoom-dark.webp" width="1800" height="1125" loading="lazy"
+                                alt="A cove at 156%, with a small map of the part on screen in a corner.">
+                        </div>
+                    </article>
+
+                    <article class="feature">
+                        <div class="copy">
+                            <h3>Crop it. Then decide.</h3>
+                            <div class="text">
+                                <p>Rotate, flip, crop and resize. The change shows at once and the file stays as it was until you save. <kbd>Ctrl</kbd> <kbd>Z</kbd> takes back every step.</p>
+                                <ul class="checks">
+                                    <li>Free, or in 1:1, 4:3, 3:2 and 16:9</li>
+                                    <li>A JPEG that is only turned keeps all its quality</li>
+                                    <li>The date and the camera stay in the photo, or leave it if you prefer</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="shot">
+                            <img class="light" src="img/crop-light.webp" width="1800" height="1125" loading="lazy"
+                                alt="The edit panel, with the frame of a crop over a photo of some dunes.">
+                            <img class="dark" src="img/crop-dark.webp" width="1800" height="1125" loading="lazy"
+                                alt="The edit panel, with the frame of a crop over a photo of some dunes.">
+                        </div>
+                    </article>
+
+                    <article class="feature">
+                        <div class="copy">
+                            <h3>How was this one taken?</h3>
+                            <div class="text">
+                                <p><kbd>I</kbd> tells the camera, the lens, the exposure and the day, beside the photo and in full screen too.</p>
+                                <ul class="checks">
+                                    <li>Only what the photo says, nothing guessed</li>
+                                    <li>The size, the format and the folder of any image</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="shot">
+                            <img class="light" src="img/info-light.webp" width="1800" height="1125" loading="lazy"
+                                alt="A photo of a lighthouse with its panel: the size, the date, the camera, the lens and the exposure.">
+                            <img class="dark" src="img/info-dark.webp" width="1800" height="1125" loading="lazy"
+                                alt="A photo of a lighthouse with its panel: the size, the date, the camera, the lens and the exposure.">
+                        </div>
+                    </article>
+
+                    <article class="feature">
+                        <div class="copy">
+                            <h3>The whole screen for the photo</h3>
+                            <div class="text">
+                                <p><kbd>F11</kbd> leaves the photo alone over black. <kbd>Space</kbd> starts a slideshow, and the controls go away when the mouse rests.</p>
+                                <ul class="checks">
+                                    <li>From 1 to 60 seconds for each photo</li>
+                                    <li>The strip of photos with <kbd>T</kbd></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="shot">
+                            <img class="light" src="img/full-light.webp" width="1800" height="1125" loading="lazy"
+                                alt="A sunrise in full screen, with the controls and the strip of photos over it.">
+                            <img class="dark" src="img/full-dark.webp" width="1800" height="1125" loading="lazy"
+                                alt="A sunrise in full screen, with the controls and the strip of photos over it.">
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="more">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="kicker">And more</span>
+                    <h2>The details that matter every day</h2>
+                </div>
+                <ul class="grid">
+                    <li class="card">
+                        <span class="badge">Formats</span>
+                        <h3>The usual ones</h3>
+                        <p>JPEG, PNG, GIF, WebP, SVG, TIFF, BMP and ICO. The animated ones move.</p>
+                    </li>
+                    <li class="card">
+                        <span class="badge">Ctrl C</span>
+                        <h3>Paste it anywhere</h3>
+                        <p>Copies the photo as it is on screen, crop included. In the folder, it copies the files.</p>
+                    </li>
+                    <li class="card">
+                        <span class="badge">Ctrl Z</span>
+                        <h3>Changed your mind?</h3>
+                        <p>A crop, a new name or a trip to the trash, taken back one by one.</p>
+                    </li>
+                    <li class="card">
+                        <span class="badge">Terminal</span>
+                        <h3>From the command line</h3>
+                        <p><code>ollada beach.jpg</code>, or a whole folder, or only the photos you name.</p>
+                    </li>
+                    <li class="card">
+                        <span class="badge">Mouse</span>
+                        <h3>The wheel, your way</h3>
+                        <p>To zoom, or to pass the photos. With <kbd>Ctrl</kbd> it does the other thing.</p>
+                    </li>
+                    <li class="card">
+                        <span class="badge">Ctrl ,</span>
+                        <h3>Three themes</h3>
+                        <p>Graphite, Blue Moon and Indigo, light and dark. In English, Spanish, Galician and Italian.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section" id="name">
+            <div class="wrap">
+                <div class="section-head section-last">
+                    <span class="kicker">The name</span>
+                    <h2>What does Ollada mean?</h2>
+                    <p>A look, a glance, in Galician, the language of the northwest of Spain. It is said <em>oh-YAH-dah</em>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta cta-alt">
+            <div class="wrap">
+                <div class="cta-box">
+                    <img src="img/logo.svg" alt="" width="64" height="64">
+                    <h2>Give Ollada a try</h2>
+                    <p>Free and open source, for Linux and Windows. No account needed, just download it and open a photo.</p>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="install.html">Download Ollada</a>
+                        <a class="btn btn-secondary" href="docs/">Read the docs</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>Ollada is open source under the Apache License 2.0.</span>
+            <nav aria-label="Footer">
+                <a href="https://github.com/tanisperez/ollada">GitHub</a>
+                <a href="https://github.com/tanisperez/ollada/releases">Releases</a>
+                <a href="https://github.com/tanisperez/ollada/issues">Report an issue</a>
+                <a href="https://tanis.codes">tanis.codes</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

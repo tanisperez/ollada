@@ -25,6 +25,13 @@ read the live page before changing it or writing UI, never a local copy.
 - `gpui-kit` stays at the version telaio pins. `cargo tree -d --depth 0 | grep gpui`
   prints nothing.
 
+- Website: https://ollada.tanis.codes, from Latexo's: `site/`, in English, with the green of the icon
+  as its accent. It serves `install.sh`.
+- Only a tarball with the install script on Linux, and the installer and the portable zip on Windows,
+  as Latexo: no deb, rpm, Arch package or AppImage.
+- The installers list Ollada among the applications that open images. They never make it the default:
+  the user chooses.
+
 ## Differences with the design
 
 - The button that empties the thumbnails is not there: the folder is shared with other applications.
@@ -63,6 +70,9 @@ The ones that read files of other people: `image` with its decoders (`zune-jpeg`
   `XDG_CONFIG_HOME`, `XDG_STATE_HOME`, `XDG_CACHE_HOME` and `XDG_DATA_HOME`.
 - Tests run with `--workspace`. `cargo test -p <crate>` alone changes the features of gpui and builds
   it again.
+
+- A change the user sees updates `site/docs-src/pages/` in the same commit, and `make docs` passes.
+- `packaging/linux/test-install.sh` tests the install script without network.
 
 ## Commands
 

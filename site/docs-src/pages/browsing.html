@@ -1,0 +1,41 @@
+title: Folders and files
+description: The grid of a folder, and copying, renaming and deleting images in Ollada.
+---
+<h1>Folders and files</h1>
+<p class="lead"><kbd>Enter</kbd>, or <strong>Browse</strong> in the title bar, shows the whole folder.</p>
+
+<div class="shot">
+    <img class="light" src="../img/browse-light.webp" width="1800" height="1125" loading="lazy" alt="The folder as a grid of photos, with its two folders above them.">
+    <img class="dark" src="../img/browse-dark.webp" width="1800" height="1125" loading="lazy" alt="The folder as a grid of photos, with its two folders above them.">
+</div>
+
+<h2>The grid</h2>
+<p>The folders come first and the images after them. A click selects, and a double click opens. The path above the grid goes to any folder over this one, and <kbd>Backspace</kbd> goes to the one that holds it.</p>
+<ul>
+    <li>The menu next to the path sorts by name, by date or by size, in both directions. The arrows follow the same order when viewing.</li>
+    <li>The slider of the status bar changes the size of the thumbnails.</li>
+    <li>Other files do not show. A folder that changes is read again when the window comes back to the front, or with <kbd>F5</kbd>.</li>
+</ul>
+
+<h2>Other folders</h2>
+<p>The name of the folder, in the title bar, lists the last 20. <kbd>Ctrl</kbd> <kbd>L</kbd> opens that list too: typing filters it, and a path that is typed or pasted is opened.</p>
+
+<h2>Selecting</h2>
+<p><kbd>Ctrl</kbd> and <kbd>Shift</kbd> with a click add images, as everywhere. <kbd>Shift</kbd> with the arrows does the same from the keyboard, and <kbd>Ctrl</kbd> <kbd>A</kbd> selects them all.</p>
+
+<h2 id="files">Files</h2>
+<p>The right button has a menu with all of this:</p>
+<div class="table"><table>
+    <thead><tr><th>Action</th><th>Key</th><th>What it does</th></tr></thead>
+    <tbody>
+        <tr><td>Copy the image</td><td><kbd>Ctrl</kbd> <kbd>C</kbd> when viewing</td><td>Copies its pixels, with the changes not saved yet, to paste them in a document or a chat.</td></tr>
+        <tr><td>Copy the files</td><td><kbd>Ctrl</kbd> <kbd>C</kbd> in the grid</td><td>Copies the selected files, to paste them in the file manager.</td></tr>
+        <tr><td>Copy the path</td><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>C</kbd></td><td>As text.</td></tr>
+        <tr><td>Show in the folder</td><td><kbd>Ctrl</kbd> <kbd>Enter</kbd></td><td>Opens the file manager on the file.</td></tr>
+        <tr><td>Rename</td><td><kbd>F2</kbd></td><td>The extension stays.</td></tr>
+        <tr><td>Move to the trash</td><td><kbd>Delete</kbd></td><td>The trash of the system. Ollada never deletes for good.</td></tr>
+    </tbody>
+</table></div>
+
+<h2 id="undo">Undo</h2>
+<p><kbd>Ctrl</kbd> <kbd>Z</kbd> takes back the last thing, one after another: a new name, a trip to the trash, or <a href="editing.html">a change</a> of an image that is not saved. It lasts while the window is open.</p>
