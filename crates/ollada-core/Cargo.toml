@@ -1,0 +1,17 @@
+[package]
+name = "ollada-core"
+description = "The domain model of Ollada: folders of images, zoom and edits. No IO."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+
+[lints]
+workspace = true

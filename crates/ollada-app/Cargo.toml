@@ -1,0 +1,37 @@
+[package]
+name = "ollada-app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "ollada"
+path = "src/main.rs"
+
+[dependencies]
+gpui-kit = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+toml = { workspace = true }
+log = { workspace = true }
+dirs = { workspace = true }
+rust-i18n = { workspace = true }
+chrono = { workspace = true }
+image = { workspace = true }
+telaio-ui = { workspace = true }
+telaio-app = { workspace = true }
+ollada-core = { path = "../ollada-core" }
+ollada-image = { path = "../ollada-image" }
+ollada-cli = { path = "../ollada-cli" }
+
+# The Windows resources, compiled when the target is Windows (build.rs), from any host.
+[build-dependencies]
+embed-resource = "3"
+
+[dev-dependencies]
+tempfile = { workspace = true }
+pretty_assertions = { workspace = true }
+
+[lints]
+workspace = true

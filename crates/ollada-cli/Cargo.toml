@@ -1,0 +1,17 @@
+[package]
+name = "ollada-cli"
+description = "The command line of Ollada: what prints and exits, and the paths the window opens."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+telaio-app = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+
+[lints]
+workspace = true
