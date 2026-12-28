@@ -312,15 +312,13 @@ impl AppView {
         };
         let (stem, extension) = (part(path.file_stem()), part(path.extension()));
         let input = cx.new(|cx| InputState::new(window, cx).default_value(stem));
-        let typed = cx.subscribe_in(&input, window, |view, _, event, window, cx| match event {
-            InputEvent::Change => {
-                if let Some(rename) = &mut view.rename {
-                    rename.error = None;
-                    cx.notify();
-                }
+        let typed = cx.subscribe_in(&input, window, |view, _, event, _, cx| {
+            if matches!(event, InputEvent::Change)
+                && let Some(rename) = &mut view.rename
+            {
+                rename.error = None;
+                cx.notify();
             }
-            InputEvent::PressEnter { .. } => view.rename_asked(window, cx),
-            _ => {}
         });
         self.rename = Some(Rename {
             path,
@@ -331,7 +329,12 @@ impl AppView {
         });
         let view = cx.entity();
         window.open_dialog(cx, move |dialog, window, _| {
-            let content = view.clone();
+            let (content, enter) = (view.clone(), view.clone());
+            // It closes when the name has changed, not before.
+            let dialog = dialog.on_ok(move |_, window, cx| {
+                enter.update(cx, |view, cx| view.rename_asked(window, cx));
+                false
+            });
             framed_dialog(
                 dialog,
                 MODAL_WIDTH_DEFAULT,

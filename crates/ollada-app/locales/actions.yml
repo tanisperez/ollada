@@ -143,7 +143,7 @@ _version: 2
 "action.trash":
   en: "Move to the trash"
   es: "Mover a la papelera"
-  gl: "Mover ao lixo"
+  gl: "Mover á papeleira"
   it: "Sposta nel cestino"
 "action.undo":
   en: "Undo"

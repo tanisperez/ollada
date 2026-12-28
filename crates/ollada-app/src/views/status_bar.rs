@@ -92,7 +92,7 @@ impl AppView {
                 bar.child(div().ml(px(8.0)).child(t!("status.no_folder")))
             }
             Mode::Image => self.fill_image_bar(bar, &palette, window, cx),
-            Mode::Grid => self.fill_grid_bar(bar, &palette, cx),
+            Mode::Grid => self.fill_grid_bar(bar, &palette, window, cx),
         }
         .into_any_element()
     }
@@ -307,7 +307,14 @@ impl AppView {
             })
     }
 
-    fn fill_grid_bar(&self, bar: Div, palette: &Palette, cx: &mut Context<Self>) -> Div {
+    fn fill_grid_bar(
+        &self,
+        bar: Div,
+        palette: &Palette,
+        window: &Window,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let wide = f32::from(window.viewport_size().width) >= STATUS_DETAILS_MIN_WINDOW;
         let selected = self.gallery.selected().len();
         let count = self.gallery.len();
         let mut summary = match (selected, self.folders.len()) {
@@ -322,7 +329,7 @@ impl AppView {
         if count > 0 {
             summary = format!("{summary}, {}", format::bytes(self.gallery.bytes()));
         }
-        bar.child(self.render_crumbs(palette, cx)).child(
+        bar.child(self.render_crumbs(palette, wide, cx)).child(
             h_flex()
                 .flex_none()
                 .gap(px(4.0))
@@ -404,13 +411,22 @@ impl AppView {
             })
     }
 
-    /// The path of the folder as buttons.
-    fn render_crumbs(&self, palette: &Palette, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+    /// The path of the folder as buttons, or only its name when there is no room.
+    fn render_crumbs(
+        &self,
+        palette: &Palette,
+        wide: bool,
+        cx: &mut Context<Self>,
+    ) -> impl IntoElement + use<> {
         let row = h_flex().flex_1().min_w_0().overflow_hidden().gap(px(2.0));
         let Some(folder) = &self.folder else {
             return row.child(div().ml(px(6.0)).child(self.place_name()));
         };
-        let parts = crumbs(folder, self.home.as_deref());
+        let mut parts = crumbs(folder, self.home.as_deref());
+        if !wide {
+            // Only the folder itself fits.
+            parts.drain(..parts.len().saturating_sub(1));
+        }
         let last = parts.len().saturating_sub(1);
         let arrow = || {
             Icon::new(IconName::ChevronRight)
@@ -423,7 +439,7 @@ impl AppView {
             if index > 0 {
                 row = row.child(arrow());
             }
-            if crumb.after_gap {
+            if crumb.after_gap && wide {
                 row = row.child("...").child(arrow());
             }
             let (icon, name) = match crumb.home {

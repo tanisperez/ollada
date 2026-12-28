@@ -141,6 +141,9 @@ pub struct AppView {
 
     pub(super) film_scroll: ScrollHandle,
     pub(super) grid_scroll: ScrollHandle,
+    /// The widths the strip and the grid were drawn with last. Zero when they are not on screen.
+    pub(super) film_width: Rc<Cell<f32>>,
+    pub(super) grid_width: Rc<Cell<f32>>,
     pub(super) zoom_slider: Entity<SliderState>,
     pub(super) grid_slider: Entity<SliderState>,
     pub(super) settings_page: SettingsPage,
@@ -211,6 +214,8 @@ impl AppView {
             slideshow: None,
             film_scroll: ScrollHandle::new(),
             grid_scroll: ScrollHandle::new(),
+            film_width: Rc::default(),
+            grid_width: Rc::default(),
             zoom_slider: Self::new_zoom_slider(window, cx),
             grid_slider: Self::new_grid_slider(settings.grid_size, window, cx),
             settings_page: SettingsPage::default(),
@@ -252,13 +257,13 @@ impl AppView {
         self.close_tool(cx);
         self.mode = mode;
         match mode {
-            Mode::Image => self.film_follows(),
+            Mode::Image => self.film_width.set(0.0),
             Mode::Grid => {
+                self.grid_width.set(0.0);
                 self.panel = self.panel.filter(|panel| *panel == Panel::Info);
                 // The grid opens with the image that was on screen chosen.
                 if !self.gallery.is_empty() {
                     self.gallery.select_only(self.gallery.index());
-                    self.reveal_current();
                 }
             }
         }
@@ -283,7 +288,7 @@ impl AppView {
                 self.save_settings(cx);
             }
         }
-        self.film_follows();
+        self.film_width.set(0.0);
         cx.notify();
     }
 
@@ -347,7 +352,13 @@ impl AppView {
     fn render_viewer(&mut self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         let content = match (self.full.is_some(), self.mode) {
             (true, _) => self.render_full_screen(window, cx),
-            (false, Mode::Grid) => self.render_grid(window, cx),
+            (false, Mode::Grid) => v_flex()
+                .relative()
+                .flex_1()
+                .min_h_0()
+                .child(self.render_grid(window, cx))
+                .children(self.render_toast(cx))
+                .into_any_element(),
             (false, Mode::Image) => {
                 let stage = self.render_stage(false, window, cx);
                 let film = self.settings.show_film && self.gallery.len() > 1;
@@ -370,7 +381,13 @@ impl AppView {
             .flex_1()
             .min_w_0()
             .min_h_0()
-            .on_action(cx.listener(|this, _: &ToggleMode, _, cx| this.toggle_mode(cx)))
+            .on_action(cx.listener(|this, _: &ToggleMode, window, cx| {
+                match this.tool {
+                    // Enter accepts what is being done.
+                    Some(_) => this.apply_tool(window, cx),
+                    None => this.toggle_mode(cx),
+                }
+            }))
             .on_action(cx.listener(|this, _: &ToggleFilm, _, cx| this.toggle_film(cx)))
             .on_action(cx.listener(|this, _: &ToggleInfo, _, cx| this.toggle_info(cx)))
             .on_action(cx.listener(|this, _: &ToggleEdit, _, cx| {

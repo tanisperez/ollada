@@ -198,32 +198,32 @@ _version: 2
 "trash.done":
   en: "%{name} is in the trash"
   es: "%{name} está en la papelera"
-  gl: "%{name} está no lixo"
+  gl: "%{name} está na papeleira"
   it: "%{name} è nel cestino"
 "trash.done_many.one":
   en: "%{count} image is in the trash"
   es: "%{count} imagen está en la papelera"
-  gl: "%{count} imaxe está no lixo"
+  gl: "%{count} imaxe está na papeleira"
   it: "%{count} immagine è nel cestino"
 "trash.done_many.other":
   en: "%{count} images are in the trash"
   es: "%{count} imágenes están en la papelera"
-  gl: "%{count} imaxes están no lixo"
+  gl: "%{count} imaxes están na papeleira"
   it: "%{count} immagini sono nel cestino"
 "trash.ask":
   en: "Move %{name} to the trash?"
   es: "¿Mover %{name} a la papelera?"
-  gl: "Mover %{name} ao lixo?"
+  gl: "Mover %{name} á papeleira?"
   it: "Spostare %{name} nel cestino?"
 "trash.ask_many.one":
   en: "Move %{count} image to the trash?"
   es: "¿Mover %{count} imagen a la papelera?"
-  gl: "Mover %{count} imaxe ao lixo?"
+  gl: "Mover %{count} imaxe á papeleira?"
   it: "Spostare %{count} immagine nel cestino?"
 "trash.ask_many.other":
   en: "Move %{count} images to the trash?"
   es: "¿Mover %{count} imágenes a la papelera?"
-  gl: "Mover %{count} imaxes ao lixo?"
+  gl: "Mover %{count} imaxes á papeleira?"
   it: "Spostare %{count} immagini nel cestino?"
 "trash.ask_detail":
   en: "It can be undone."
@@ -233,10 +233,10 @@ _version: 2
 "trash.failed":
   en: "%{name} did not go to the trash: %{error}"
   es: "%{name} no se movió a la papelera: %{error}"
-  gl: "%{name} non se moveu ao lixo: %{error}"
+  gl: "%{name} non se moveu á papeleira: %{error}"
   it: "%{name} non è stata spostata nel cestino: %{error}"
 "trash.restore_failed":
   en: "Nothing came back from the trash: %{error}"
   es: "No se recuperó nada de la papelera: %{error}"
-  gl: "Non se recuperou nada do lixo: %{error}"
+  gl: "Non se recuperou nada da papeleira: %{error}"
   it: "Non è stato ripristinato nulla dal cestino: %{error}"

@@ -14,7 +14,7 @@ use telaio_ui::components::{EmptyState, PrimaryButton, SecondaryButton};
 
 use crate::actions::*;
 use crate::state::settings::Background as Around;
-use crate::state::wheel::{Act, Scroll};
+use crate::state::wheel::{Act, NOTCH, Scroll};
 use crate::theme::metrics::{
     ARROW_INSET, ARROW_SIZE, CHECKER_SIZE, MAP_INSET, MAP_LONG, MAP_SHORT, RADIUS_MD,
 };
@@ -225,7 +225,7 @@ impl AppView {
             return;
         }
         let scroll = match event.delta {
-            ScrollDelta::Lines(delta) => Scroll::Notches(delta.x, delta.y),
+            ScrollDelta::Lines(delta) => Scroll::Notches(delta.x / NOTCH, delta.y / NOTCH),
             ScrollDelta::Pixels(delta) => Scroll::Fingers(delta.x.into(), delta.y.into()),
         };
         let overflows = self.view().is_some_and(|view| view.overflows());

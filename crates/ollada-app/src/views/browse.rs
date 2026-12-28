@@ -16,7 +16,7 @@ use crate::theme::metrics::{FOLDER_HEIGHT, FOLDER_WIDTH, RADIUS_MD};
 
 use super::root::{AppView, Mode};
 use super::thumbnails::Thumbnail;
-use super::widgets::changed_dot;
+use super::widgets::{changed_dot, on_new_width};
 
 /// Where the pointer selects from.
 #[derive(Clone, Copy)]
@@ -91,8 +91,6 @@ impl AppView {
             .map(|index| self.render_cell(index, &grid, cx))
             .collect();
         let (weak, focus) = (cx.weak_entity(), self.focus.clone());
-        let resized = cx.weak_entity();
-        let (scroll, drawn) = (self.grid_scroll.clone(), width);
         div()
             .relative()
             .flex_1()
@@ -116,21 +114,12 @@ impl AppView {
                     })),
             )
             .child(ScrollbarOverlay::new(&self.grid_scroll))
-            // The width of this frame is known only now: another one draws with it.
-            .child(
-                canvas(
-                    move |_, _, cx| {
-                        if (f32::from(scroll.bounds().size.width) - drawn).abs() > 0.5 {
-                            cx.defer(move |cx| {
-                                let _ = resized.update(cx, |_, cx| cx.notify());
-                            });
-                        }
-                    },
-                    |_, (), _, _| {},
-                )
-                .absolute()
-                .size_0(),
-            )
+            .child(on_new_width(
+                &self.grid_scroll,
+                &self.grid_width,
+                |view| view.reveal_current(),
+                cx,
+            ))
             .context_menu(move |popup, window, cx| {
                 let popup = popup.action_context(focus.clone());
                 match weak.upgrade() {
@@ -200,6 +189,7 @@ impl AppView {
         let picture = match self.thumbnail(&item, cx) {
             Thumbnail::Ready(picture, _) => img(picture)
                 .size_full()
+                .rounded(px(RADIUS_MD))
                 .object_fit(ObjectFit::Contain)
                 .into_any_element(),
             Thumbnail::Pending => div().into_any_element(),

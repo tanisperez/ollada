@@ -13,7 +13,7 @@ use crate::theme::metrics::{
 
 use super::root::AppView;
 use super::thumbnails::Thumbnail;
-use super::widgets::changed_dot;
+use super::widgets::{changed_dot, on_new_width};
 
 impl AppView {
     pub(super) fn render_film(&mut self, cx: &mut Context<Self>) -> AnyElement {
@@ -107,6 +107,12 @@ impl AppView {
                     .w(px(strip::width(count)))
                     .children(cells),
             )
+            .child(on_new_width(
+                &self.film_scroll,
+                &self.film_width,
+                |view| view.film_follows(),
+                cx,
+            ))
             .into_any_element()
     }
 

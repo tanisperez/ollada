@@ -9,6 +9,9 @@ const SWIPE: f32 = 90.0;
 /// How far they go to make the image `e` times larger.
 const PINCH: f32 = 260.0;
 
+/// The lines gpui gives for each notch of the wheel.
+pub const NOTCH: f32 = 3.0;
+
 /// A turn of the wheel or a move of two fingers. Down and right are negative, as gpui gives them.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Scroll {

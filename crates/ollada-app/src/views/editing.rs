@@ -155,7 +155,7 @@ impl AppView {
     /// Says that the image on screen has changes, with what to do about them.
     pub(super) fn render_notice(&self, cx: &mut Context<Self>) -> Option<AnyElement> {
         let item = self.gallery.current()?;
-        if self.mode != Mode::Image || !self.is_changed(item) || self.tool.is_some() {
+        if self.mode != Mode::Image || !self.is_changed(item) {
             return None;
         }
         let palette = cx.palette();
@@ -368,9 +368,13 @@ impl AppView {
         }
         let view = cx.entity();
         window.open_dialog(cx, move |dialog, window, _| {
-            let content = view.clone();
+            let (content, enter) = (view.clone(), view.clone());
+            let dialog = dialog.overlay_closable(false).on_ok(move |_, window, cx| {
+                enter.update(cx, |view, cx| view.save_all_and_close(window, cx));
+                true
+            });
             framed_dialog(
-                dialog.overlay_closable(false),
+                dialog,
                 MODAL_WIDTH_DEFAULT,
                 None,
                 ModalPlacement::DEFAULT,
@@ -379,6 +383,11 @@ impl AppView {
             )
         });
         false
+    }
+
+    fn save_all_and_close(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let paths = self.edits.keys().cloned().collect();
+        self.save_images(paths, After::Close, window, cx);
     }
 
     fn render_unsaved(&mut self, cx: &mut Context<Self>) -> AnyElement {
@@ -473,8 +482,7 @@ impl AppView {
                             .disabled(!self.saving.is_empty())
                             .on_click(cx.listener(|this, _, window, cx| {
                                 window.close_dialog(cx);
-                                let paths = this.edits.keys().cloned().collect();
-                                this.save_images(paths, After::Close, window, cx);
+                                this.save_all_and_close(window, cx);
                             })),
                     ),
             )
