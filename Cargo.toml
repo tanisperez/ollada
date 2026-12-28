@@ -32,6 +32,8 @@ kamadak-exif = "0.6"
 moxcms = "0.8"
 # Vector images: the version and the features gpui already builds.
 resvg = { version = "0.49", default-features = false, features = ["text", "system-fonts", "memmap-fonts", "raster-images"] }
+# The clipboard: gpui only writes text to it.
+arboard = { version = "3.7", default-features = false, features = ["image-data", "wayland-data-control"] }
 # The system trash, as Hórreo, Vano and ted.
 trash = "5"
 pretty_assertions = "1.4"

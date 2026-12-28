@@ -1,13 +1,17 @@
 //! What Ollada does with the files, without gpui. Everything here blocks: the app calls it from a
 //! background thread.
 //!
+//! - [`clipboard`]: copying an image or its files.
 //! - [`folder`]: the images and the folders inside a folder.
+//! - [`cut`]: the pieces of an image for the graphics card.
 //! - [`decode`]: the pixels of an image, turned as the camera was held and in the colors of the
 //!   screen.
 //! - [`info`]: the camera data and the color profile.
 //! - [`save`]: writing the changes without ever leaving a file half written.
 //! - [`trash`]: the system trash and taking a file back from it.
 
+pub mod clipboard;
+pub mod cut;
 pub mod decode;
 mod exif_edit;
 pub mod folder;
@@ -16,6 +20,7 @@ pub mod save;
 pub mod trash;
 
 pub use decode::{Frame, Loaded, Want, load};
+pub use folder::Folder;
 pub use info::Info;
 
 /// The pixels of an image: red, green, blue and alpha.

@@ -1,7 +1,7 @@
 //! The pixels of an image, ready for the screen.
 
 use std::fs::File;
-use std::io::{BufReader, Cursor, Read as _};
+use std::io::{BufReader, Read as _};
 use std::path::Path;
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
@@ -134,8 +134,8 @@ pub fn load(path: &Path, want: Want, edit: &Edit, color: bool) -> Result<Loaded,
 }
 
 /// The picture of an image at most `side` pixels wide and high, for the thumbnails.
-pub fn thumbnail(path: &Path, side: u32, color: bool) -> Result<Loaded, ImageError> {
-    let mut loaded = load(path, Want::Fit(side, side), &Edit::default(), color)?;
+pub fn thumbnail(path: &Path, side: u32, edit: &Edit, color: bool) -> Result<Loaded, ImageError> {
+    let mut loaded = load(path, Want::Fit(side, side), edit, color)?;
     loaded.frames = Vec::new();
     if let Some(level) = loaded.levels.first_mut()
         && level.width().max(level.height()) > side
@@ -311,7 +311,7 @@ fn halve(pixels: &Pixels, transparent: bool) -> Pixels {
         let top = &source[(y * 2).min(height as usize - 1) * row..][..row];
         let bottom = &source[(y * 2 + 1).min(height as usize - 1) * row..][..row];
         if transparent || width < 2 {
-            for (x, pixel) in line.chunks_exact_mut(4).enumerate() {
+            for (x, pixel) in line.as_chunks_mut::<4>().0.iter_mut().enumerate() {
                 let left = (x * 2).min(width as usize - 1) * 4;
                 let right = (x * 2 + 1).min(width as usize - 1) * 4;
                 let four = [
@@ -332,8 +332,8 @@ fn halve(pixels: &Pixels, transparent: bool) -> Pixels {
             }
             continue;
         }
-        let pairs = top.chunks_exact(8).zip(bottom.chunks_exact(8));
-        for (pixel, (top, bottom)) in line.chunks_exact_mut(4).zip(pairs) {
+        let pairs = top.as_chunks::<8>().0.iter().zip(bottom.as_chunks::<8>().0);
+        for (pixel, (top, bottom)) in line.as_chunks_mut::<4>().0.iter_mut().zip(pairs) {
             for channel in 0..4 {
                 let sum = u16::from(top[channel])
                     + u16::from(top[channel + 4])
@@ -398,13 +398,6 @@ fn to_screen(pixels: &mut Pixels, profile: Option<&[u8]>) {
     if let Err(error) = result {
         log::warn!("a color profile was not applied: {error}");
     }
-}
-
-/// The bytes of a picture as a PNG, for the clipboard.
-pub fn to_png(pixels: &Pixels) -> Result<Vec<u8>, ImageError> {
-    let mut bytes = Cursor::new(Vec::new());
-    pixels.write_to(&mut bytes, ImageFormat::Png)?;
-    Ok(bytes.into_inner())
 }
 
 #[cfg(test)]
@@ -523,7 +516,12 @@ mod tests {
         let loaded = load(&path, Want::Fit(4, 4), &Edit::default(), true).unwrap();
         let times: Vec<u128> = loaded.frames.iter().map(|f| f.time.as_millis()).collect();
         assert_eq!(times, [200, 100]);
-        assert!(thumbnail(&path, 4, true).unwrap().frames.is_empty());
+        assert!(
+            thumbnail(&path, 4, &Edit::default(), true)
+                .unwrap()
+                .frames
+                .is_empty()
+        );
     }
 
     #[test]

@@ -1,0 +1,312 @@
+# The image, the grid, the panels and the status bar. Rules and glossary: docs/i18n.md
+_version: 2
+"mode.image":
+  en: "View"
+  es: "Ver"
+  gl: "Ver"
+  it: "Visualizza"
+"mode.grid":
+  en: "Browse"
+  es: "Explorar"
+  gl: "Explorar"
+  it: "Sfoglia"
+"view.place":
+  en: "%{index} of %{count}"
+  es: "%{index} de %{count}"
+  gl: "%{index} de %{count}"
+  it: "%{index} di %{count}"
+"view.reading":
+  en: "Reading the image…"
+  es: "Leyendo la imagen…"
+  gl: "Lendo a imaxe…"
+  it: "Lettura dell'immagine…"
+"empty.title":
+  en: "No image open"
+  es: "Ninguna imagen abierta"
+  gl: "Ningunha imaxe aberta"
+  it: "Nessuna immagine aperta"
+"empty.detail":
+  en: "Drop an image or a folder here, or open one from the disk."
+  es: "Suelta aquí una imagen o una carpeta, o ábrela desde el disco."
+  gl: "Solta aquí unha imaxe ou un cartafol, ou ábreo desde o disco."
+  it: "Trascina qui un'immagine o una cartella, oppure aprila dal disco."
+"empty.folder":
+  en: "No images in this folder"
+  es: "No hay imágenes en esta carpeta"
+  gl: "Non hai imaxes neste cartafol"
+  it: "Nessuna immagine in questa cartella"
+"empty.folder_detail":
+  en: "Its other files do not show here."
+  es: "Los demás archivos no se muestran aquí."
+  gl: "Os demais ficheiros non se amosan aquí."
+  it: "Gli altri file non vengono mostrati qui."
+"failure.title":
+  en: "%{name} cannot be shown"
+  es: "%{name} no se puede mostrar"
+  gl: "%{name} non se pode amosar"
+  it: "%{name} non può essere mostrata"
+"failure.unsupported":
+  en: "Ollada does not know this format."
+  es: "Ollada no conoce este formato."
+  gl: "Ollada non coñece este formato."
+  it: "Ollada non conosce questo formato."
+"failure.incomplete":
+  en: "The file is incomplete. The other images of the folder can be seen."
+  es: "El archivo está incompleto. Las demás imágenes de la carpeta se pueden ver."
+  gl: "O ficheiro está incompleto. As demais imaxes do cartafol pódense ver."
+  it: "Il file è incompleto. Le altre immagini della cartella si possono vedere."
+"failure.damaged":
+  en: "The file is damaged, or its name does not match its content."
+  es: "El archivo está dañado, o su nombre no corresponde a su contenido."
+  gl: "O ficheiro está danado, ou o seu nome non corresponde ao seu contido."
+  it: "Il file è danneggiato, oppure il nome non corrisponde al contenuto."
+"failure.too_large":
+  en: "The image is too large to open."
+  es: "La imagen es demasiado grande para abrirla."
+  gl: "A imaxe é demasiado grande para abrila."
+  it: "L'immagine è troppo grande per essere aperta."
+"failure.missing":
+  en: "The file no longer exists."
+  es: "El archivo ya no existe."
+  gl: "O ficheiro xa non existe."
+  it: "Il file non esiste più."
+"failure.io":
+  en: "The system could not read it: %{error}"
+  es: "El sistema no pudo leerla: %{error}"
+  gl: "O sistema non puido lela: %{error}"
+  it: "Il sistema non è riuscito a leggerla: %{error}"
+"failure.folder":
+  en: "The folder cannot be read"
+  es: "La carpeta no se puede leer"
+  gl: "O cartafol non se pode ler"
+  it: "La cartella non può essere letta"
+"failure.retry":
+  en: "Try again"
+  es: "Volver a intentarlo"
+  gl: "Tentar de novo"
+  it: "Riprova"
+"grid.images.one":
+  en: "%{count} image"
+  es: "%{count} imagen"
+  gl: "%{count} imaxe"
+  it: "%{count} immagine"
+"grid.images.other":
+  en: "%{count} images"
+  es: "%{count} imágenes"
+  gl: "%{count} imaxes"
+  it: "%{count} immagini"
+"grid.folders.one":
+  en: "%{count} folder"
+  es: "%{count} carpeta"
+  gl: "%{count} cartafol"
+  it: "%{count} cartella"
+"grid.folders.other":
+  en: "%{count} folders"
+  es: "%{count} carpetas"
+  gl: "%{count} cartafoles"
+  it: "%{count} cartelle"
+"grid.selected":
+  en: "%{selected} of %{count} selected"
+  es: "%{selected} de %{count} seleccionadas"
+  gl: "%{selected} de %{count} seleccionadas"
+  it: "%{selected} di %{count} selezionate"
+"grid.home":
+  en: "Home"
+  es: "Inicio"
+  gl: "Inicio"
+  it: "Home"
+"grid.size":
+  en: "Size of the thumbnails"
+  es: "Tamaño de las miniaturas"
+  gl: "Tamaño das miniaturas"
+  it: "Dimensione delle miniature"
+"sort.tooltip":
+  en: "Sort"
+  es: "Ordenar"
+  gl: "Ordenar"
+  it: "Ordina"
+"sort.by_name":
+  en: "By name"
+  es: "Por nombre"
+  gl: "Por nome"
+  it: "Per nome"
+"sort.by_date":
+  en: "By date"
+  es: "Por fecha"
+  gl: "Por data"
+  it: "Per data"
+"sort.by_size":
+  en: "By size"
+  es: "Por tamaño"
+  gl: "Por tamaño"
+  it: "Per dimensione"
+"sort.ascending":
+  en: "Ascending"
+  es: "Ascendente"
+  gl: "Ascendente"
+  it: "Crescente"
+"sort.descending":
+  en: "Descending"
+  es: "Descendente"
+  gl: "Descendente"
+  it: "Decrescente"
+"status.no_folder":
+  en: "No folder"
+  es: "Sin carpeta"
+  gl: "Sen cartafol"
+  it: "Nessuna cartella"
+"status.crop":
+  en: "Crop of %{size}, %{pixels}"
+  es: "Recorte de %{size}, %{pixels}"
+  gl: "Recorte de %{size}, %{pixels}"
+  it: "Ritaglio di %{size}, %{pixels}"
+"status.original":
+  en: "Original: %{size}, %{bytes}"
+  es: "Original: %{size}, %{bytes}"
+  gl: "Orixinal: %{size}, %{bytes}"
+  it: "Originale: %{size}, %{bytes}"
+"zoom.fit":
+  en: "Fit"
+  es: "Ajustar"
+  gl: "Axustar"
+  it: "Adatta"
+"zoom.fit_window":
+  en: "Fit to the window"
+  es: "Ajustar a la ventana"
+  gl: "Axustar á xanela"
+  it: "Adatta alla finestra"
+"zoom.width":
+  en: "Fit to the width"
+  es: "Ajustar al ancho"
+  gl: "Axustar ao ancho"
+  it: "Adatta alla larghezza"
+"zoom.fill":
+  en: "Fill the window"
+  es: "Rellenar la ventana"
+  gl: "Encher a xanela"
+  it: "Riempi la finestra"
+"zoom.actual":
+  en: "Actual size"
+  es: "Tamaño real"
+  gl: "Tamaño real"
+  it: "Dimensione reale"
+"zoom.actual_level":
+  en: "%{level}, actual size"
+  es: "%{level}, tamaño real"
+  gl: "%{level}, tamaño real"
+  it: "%{level}, dimensione reale"
+"zoom.level":
+  en: "Zoom level"
+  es: "Nivel de zoom"
+  gl: "Nivel de zoom"
+  it: "Livello di zoom"
+"zoom.percent":
+  en: "%{value}%"
+  es: "%{value} %"
+  gl: "%{value} %"
+  it: "%{value}%"
+"panel.info":
+  en: "Information"
+  es: "Información"
+  gl: "Información"
+  it: "Informazioni"
+"panel.edit":
+  en: "Edit"
+  es: "Editar"
+  gl: "Editar"
+  it: "Modifica"
+"panel.close":
+  en: "Close the panel"
+  es: "Cerrar el panel"
+  gl: "Pechar o panel"
+  it: "Chiudi il pannello"
+"panel.kind":
+  en: "%{format} image"
+  es: "Imagen %{format}"
+  gl: "Imaxe %{format}"
+  it: "Immagine %{format}"
+"panel.image":
+  en: "Image"
+  es: "Imagen"
+  gl: "Imaxe"
+  it: "Immagine"
+"panel.taken":
+  en: "Taken"
+  es: "Hecha"
+  gl: "Feita"
+  it: "Scattata"
+"panel.modified":
+  en: "Modified"
+  es: "Modificada"
+  gl: "Modificada"
+  it: "Modificata"
+"panel.size":
+  en: "Dimensions"
+  es: "Dimensiones"
+  gl: "Dimensións"
+  it: "Dimensioni"
+"panel.color":
+  en: "Color"
+  es: "Color"
+  gl: "Cor"
+  it: "Colore"
+"panel.bits":
+  en: "%{bits} bits"
+  es: "%{bits} bits"
+  gl: "%{bits} bits"
+  it: "%{bits} bit"
+"panel.camera":
+  en: "Camera"
+  es: "Cámara"
+  gl: "Cámara"
+  it: "Fotocamera"
+"panel.lens":
+  en: "Lens"
+  es: "Objetivo"
+  gl: "Obxectivo"
+  it: "Obiettivo"
+"panel.exposure":
+  en: "Exposure"
+  es: "Exposición"
+  gl: "Exposición"
+  it: "Esposizione"
+"panel.focal":
+  en: "Focal length"
+  es: "Focal"
+  gl: "Focal"
+  it: "Focale"
+"panel.folder":
+  en: "Folder"
+  es: "Carpeta"
+  gl: "Cartafol"
+  it: "Cartella"
+"slideshow.play":
+  en: "Start the slideshow"
+  es: "Iniciar la presentación"
+  gl: "Iniciar a presentación"
+  it: "Avvia la presentazione"
+"slideshow.pause":
+  en: "Pause the slideshow"
+  es: "Pausar la presentación"
+  gl: "Pausar a presentación"
+  it: "Metti in pausa la presentazione"
+"slideshow.every":
+  en: "Every"
+  es: "Cada"
+  gl: "Cada"
+  it: "Ogni"
+"slideshow.less":
+  en: "Fewer seconds"
+  es: "Menos segundos"
+  gl: "Menos segundos"
+  it: "Meno secondi"
+"slideshow.more":
+  en: "More seconds"
+  es: "Más segundos"
+  gl: "Máis segundos"
+  it: "Più secondi"
+"date.months":
+  en: "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec"
+  es: "ene feb mar abr may jun jul ago sep oct nov dic"
+  gl: "xan feb mar abr mai xuñ xul ago set out nov dec"
+  it: "gen feb mar apr mag giu lug ago set ott nov dic"

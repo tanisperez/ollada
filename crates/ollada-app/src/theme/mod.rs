@@ -1,8 +1,7 @@
-//! Ollada's look, on top of telaio: the theme family built from the settings, the layout metrics
-//! and the colors of the folders and files.
+//! Ollada's look, on top of telaio: the theme family built from the settings and the layout metrics.
 
-pub mod folder;
 pub mod metrics;
+pub mod over;
 
 pub use telaio_ui::{Palette, PaletteExt};
 

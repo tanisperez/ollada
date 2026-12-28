@@ -93,7 +93,12 @@ pub fn with_orientation(exif: &[u8], value: u16) -> Option<Vec<u8>> {
     // Without the tag, the directory is written again at the end with one more entry. The places of
     // the values count from the start of the data, so they do not change.
     let end = entries + count * ENTRY;
-    let mut sorted: Vec<&[u8]> = exif[entries..end].chunks_exact(ENTRY).collect();
+    let mut sorted: Vec<&[u8]> = exif[entries..end]
+        .as_chunks::<ENTRY>()
+        .0
+        .iter()
+        .map(<[u8; ENTRY]>::as_slice)
+        .collect();
     let before = (0..count)
         .take_while(|index| {
             tiff.short(entries + index * ENTRY)

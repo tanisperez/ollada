@@ -1,0 +1,242 @@
+# Changing images: the panel, saving, names and the trash. Rules and glossary: docs/i18n.md
+_version: 2
+"edit.orientation":
+  en: "Orientation"
+  es: "Orientación"
+  gl: "Orientación"
+  it: "Orientamento"
+"edit.crop":
+  en: "Crop"
+  es: "Recortar"
+  gl: "Recortar"
+  it: "Ritaglia"
+"edit.resize":
+  en: "Resize"
+  es: "Cambiar el tamaño"
+  gl: "Cambiar o tamaño"
+  it: "Ridimensiona"
+"edit.free":
+  en: "Free"
+  es: "Libre"
+  gl: "Libre"
+  it: "Libero"
+"edit.original":
+  en: "Original"
+  es: "Original"
+  gl: "Orixinal"
+  it: "Originale"
+"edit.width":
+  en: "Width"
+  es: "Ancho"
+  gl: "Ancho"
+  it: "Larghezza"
+"edit.height":
+  en: "Height"
+  es: "Alto"
+  gl: "Alto"
+  it: "Altezza"
+"edit.keep_proportions":
+  en: "Keep the proportions"
+  es: "Mantener las proporciones"
+  gl: "Manter as proporcións"
+  it: "Mantieni le proporzioni"
+"edit.from_to":
+  en: "From %{from} to %{to}."
+  es: "De %{from} a %{to}."
+  gl: "De %{from} a %{to}."
+  it: "Da %{from} a %{to}."
+"edit.estimate":
+  en: "The file will take about %{bytes}."
+  es: "El archivo ocupará cerca de %{bytes}."
+  gl: "O ficheiro ocupará preto de %{bytes}."
+  it: "Il file occuperà circa %{bytes}."
+"edit.cancel":
+  en: "Cancel"
+  es: "Cancelar"
+  gl: "Cancelar"
+  it: "Annulla"
+"edit.apply":
+  en: "Apply"
+  es: "Aplicar"
+  gl: "Aplicar"
+  it: "Applica"
+"change.rotated":
+  en: "rotated"
+  es: "girada"
+  gl: "xirada"
+  it: "ruotata"
+"change.flipped":
+  en: "flipped"
+  es: "volteada"
+  gl: "volteada"
+  it: "capovolta"
+"change.rotated_and_flipped":
+  en: "rotated and flipped"
+  es: "girada y volteada"
+  gl: "xirada e volteada"
+  it: "ruotata e capovolta"
+"change.cropped":
+  en: "cropped"
+  es: "recortada"
+  gl: "recortada"
+  it: "ritagliata"
+"change.resized":
+  en: "resized"
+  es: "con otro tamaño"
+  gl: "con outro tamaño"
+  it: "ridimensionata"
+"notice.changes":
+  en: "has unsaved changes: %{changes}"
+  es: "tiene cambios sin guardar: %{changes}"
+  gl: "ten cambios sen gardar: %{changes}"
+  it: "ha modifiche non salvate: %{changes}"
+"notice.discard":
+  en: "Discard"
+  es: "Descartar"
+  gl: "Descartar"
+  it: "Scarta"
+"save.failed":
+  en: "%{name} was not saved: %{error}"
+  es: "%{name} no se guardó: %{error}"
+  gl: "%{name} non se gardou: %{error}"
+  it: "%{name} non è stata salvata: %{error}"
+"save.done":
+  en: "%{name} saved"
+  es: "%{name} se ha guardado"
+  gl: "%{name} gardouse"
+  it: "%{name} salvata"
+"save.format":
+  en: "Ollada writes these formats: %{formats}"
+  es: "Ollada escribe estos formatos: %{formats}"
+  gl: "Ollada escribe estes formatos: %{formats}"
+  it: "Ollada scrive questi formati: %{formats}"
+"unsaved.title":
+  en: "Save the changes"
+  es: "Guardar los cambios"
+  gl: "Gardar os cambios"
+  it: "Salvare le modifiche"
+"unsaved.text.one":
+  en: "An image has unsaved changes. They are lost if Ollada closes without saving them."
+  es: "Una imagen tiene cambios sin guardar. Si se cierra Ollada sin guardarlos, se pierden."
+  gl: "Unha imaxe ten cambios sen gardar. Se se pecha Ollada sen gardalos, pérdense."
+  it: "Un'immagine ha modifiche non salvate. Se Ollada si chiude senza salvarle, vanno perse."
+"unsaved.text.other":
+  en: "%{count} images have unsaved changes. They are lost if Ollada closes without saving them."
+  es: "%{count} imágenes tienen cambios sin guardar. Si se cierra Ollada sin guardarlos, se pierden."
+  gl: "%{count} imaxes teñen cambios sen gardar. Se se pecha Ollada sen gardalos, pérdense."
+  it: "%{count} immagini hanno modifiche non salvate. Se Ollada si chiude senza salvarle, vanno perse."
+"unsaved.more.one":
+  en: "And %{count} more"
+  es: "Y %{count} más"
+  gl: "E %{count} máis"
+  it: "E altre %{count}"
+"unsaved.more.other":
+  en: "And %{count} more"
+  es: "Y %{count} más"
+  gl: "E %{count} máis"
+  it: "E altre %{count}"
+"unsaved.discard":
+  en: "Do not save"
+  es: "No guardar"
+  gl: "Non gardar"
+  it: "Non salvare"
+"unsaved.save.one":
+  en: "Save"
+  es: "Guardar"
+  gl: "Gardar"
+  it: "Salva"
+"unsaved.save.other":
+  en: "Save all"
+  es: "Guardar todas"
+  gl: "Gardar todas"
+  it: "Salva tutte"
+"copy.image":
+  en: "Image copied"
+  es: "Imagen copiada"
+  gl: "Imaxe copiada"
+  it: "Immagine copiata"
+"copy.files.one":
+  en: "%{count} file copied"
+  es: "%{count} archivo copiado"
+  gl: "%{count} ficheiro copiado"
+  it: "%{count} file copiato"
+"copy.files.other":
+  en: "%{count} files copied"
+  es: "%{count} archivos copiados"
+  gl: "%{count} ficheiros copiados"
+  it: "%{count} file copiati"
+"copy.failed":
+  en: "Nothing was copied"
+  es: "No se ha copiado nada"
+  gl: "Non se copiou nada"
+  it: "Non è stato copiato nulla"
+"rename.title":
+  en: "Rename"
+  es: "Cambiar el nombre"
+  gl: "Cambiar o nome"
+  it: "Rinomina"
+"rename.confirm":
+  en: "Rename"
+  es: "Cambiar"
+  gl: "Cambiar"
+  it: "Rinomina"
+"rename.exists":
+  en: "There is already a file with that name."
+  es: "Ya hay un archivo con ese nombre."
+  gl: "Xa hai un ficheiro con ese nome."
+  it: "Esiste già un file con questo nome."
+"rename.invalid":
+  en: "That name cannot be used."
+  es: "Ese nombre no se puede usar."
+  gl: "Ese nome non se pode usar."
+  it: "Questo nome non si può usare."
+"rename.failed":
+  en: "The name was not changed: %{error}"
+  es: "No se cambió el nombre: %{error}"
+  gl: "Non se cambiou o nome: %{error}"
+  it: "Il nome non è stato cambiato: %{error}"
+"trash.done":
+  en: "%{name} is in the trash"
+  es: "%{name} está en la papelera"
+  gl: "%{name} está no lixo"
+  it: "%{name} è nel cestino"
+"trash.done_many.one":
+  en: "%{count} image is in the trash"
+  es: "%{count} imagen está en la papelera"
+  gl: "%{count} imaxe está no lixo"
+  it: "%{count} immagine è nel cestino"
+"trash.done_many.other":
+  en: "%{count} images are in the trash"
+  es: "%{count} imágenes están en la papelera"
+  gl: "%{count} imaxes están no lixo"
+  it: "%{count} immagini sono nel cestino"
+"trash.ask":
+  en: "Move %{name} to the trash?"
+  es: "¿Mover %{name} a la papelera?"
+  gl: "Mover %{name} ao lixo?"
+  it: "Spostare %{name} nel cestino?"
+"trash.ask_many.one":
+  en: "Move %{count} image to the trash?"
+  es: "¿Mover %{count} imagen a la papelera?"
+  gl: "Mover %{count} imaxe ao lixo?"
+  it: "Spostare %{count} immagine nel cestino?"
+"trash.ask_many.other":
+  en: "Move %{count} images to the trash?"
+  es: "¿Mover %{count} imágenes a la papelera?"
+  gl: "Mover %{count} imaxes ao lixo?"
+  it: "Spostare %{count} immagini nel cestino?"
+"trash.ask_detail":
+  en: "It can be undone."
+  es: "Se puede deshacer."
+  gl: "Pódese desfacer."
+  it: "Si può annullare."
+"trash.failed":
+  en: "%{name} did not go to the trash: %{error}"
+  es: "%{name} no se movió a la papelera: %{error}"
+  gl: "%{name} non se moveu ao lixo: %{error}"
+  it: "%{name} non è stata spostata nel cestino: %{error}"
+"trash.restore_failed":
+  en: "Nothing came back from the trash: %{error}"
+  es: "No se recuperó nada de la papelera: %{error}"
+  gl: "Non se recuperou nada do lixo: %{error}"
+  it: "Non è stato ripristinato nulla dal cestino: %{error}"

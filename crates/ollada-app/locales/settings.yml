@@ -1,0 +1,277 @@
+# The Settings modal. Rules and glossary: docs/i18n.md
+_version: 2
+"settings.title":
+  en: "Settings"
+  es: "Configuración"
+  gl: "Configuración"
+  it: "Impostazioni"
+"settings.category.appearance":
+  en: "Appearance"
+  es: "Apariencia"
+  gl: "Aparencia"
+  it: "Aspetto"
+"settings.category.image":
+  en: "Image"
+  es: "Imagen"
+  gl: "Imaxe"
+  it: "Immagine"
+"settings.category.slideshow":
+  en: "Slideshow"
+  es: "Presentación"
+  gl: "Presentación"
+  it: "Presentazione"
+"settings.category.files":
+  en: "Files"
+  es: "Archivos"
+  gl: "Ficheiros"
+  it: "File"
+"settings.category.shortcuts":
+  en: "Shortcuts"
+  es: "Atajos"
+  gl: "Atallos"
+  it: "Scorciatoie"
+"settings.category.about":
+  en: "About"
+  es: "Acerca de"
+  gl: "Acerca de"
+  it: "Informazioni"
+"settings.reset":
+  en: "Reset"
+  es: "Restablecer"
+  gl: "Restablecer"
+  it: "Ripristina"
+"settings.open_file":
+  en: "Open the file"
+  es: "Abrir el archivo"
+  gl: "Abrir o ficheiro"
+  it: "Apri il file"
+"settings.automatic":
+  en: "Automatic"
+  es: "Automático"
+  gl: "Automático"
+  it: "Automatico"
+"settings.mode":
+  en: "Mode"
+  es: "Modo"
+  gl: "Modo"
+  it: "Modalità"
+"settings.color_theme":
+  en: "Color theme"
+  es: "Tema de color"
+  gl: "Tema de cor"
+  it: "Tema di colore"
+"settings.language":
+  en: "Language"
+  es: "Idioma"
+  gl: "Idioma"
+  it: "Lingua"
+"settings.language_detail":
+  en: "Automatic follows the system."
+  es: "Automático sigue el del sistema."
+  gl: "Automático segue o do sistema."
+  it: "Automatico segue quella del sistema."
+"settings.font":
+  en: "Font"
+  es: "Fuente"
+  gl: "Fonte"
+  it: "Carattere"
+"settings.font_bundled":
+  en: "%{name} (included)"
+  es: "%{name} (incluida)"
+  gl: "%{name} (incluída)"
+  it: "%{name} (incluso)"
+"settings.font_size":
+  en: "Font size"
+  es: "Tamaño de la fuente"
+  gl: "Tamaño da fonte"
+  it: "Dimensione del carattere"
+"settings.rounded_corners":
+  en: "Rounded corners in the window"
+  es: "Esquinas redondeadas en la ventana"
+  gl: "Esquinas redondeadas na xanela"
+  it: "Angoli arrotondati nella finestra"
+"settings.open":
+  en: "When an image opens"
+  es: "Al abrir una imagen"
+  gl: "Ao abrir unha imaxe"
+  it: "All'apertura di un'immagine"
+"settings.open_detail":
+  en: "The size each photo shows with."
+  es: "Tamaño con el que aparece cada foto."
+  gl: "Tamaño co que aparece cada foto."
+  it: "La dimensione con cui appare ogni foto."
+"settings.open.fit":
+  en: "Fit"
+  es: "Ajustar"
+  gl: "Axustar"
+  it: "Adatta"
+"settings.open.actual":
+  en: "Actual size"
+  es: "Tamaño real"
+  gl: "Tamaño real"
+  it: "Reale"
+"settings.open.keep":
+  en: "Keep"
+  es: "Mantener"
+  gl: "Manter"
+  it: "Mantieni"
+"settings.enlarge":
+  en: "Enlarge small images"
+  es: "Ampliar las imágenes pequeñas"
+  gl: "Ampliar as imaxes pequenas"
+  it: "Ingrandisci le immagini piccole"
+"settings.enlarge_detail":
+  en: "When fitting, an image smaller than the window grows to fill it."
+  es: "Al ajustar, una imagen menor que la ventana crece hasta llenarla."
+  gl: "Ao axustar, unha imaxe menor ca a xanela medra ata enchela."
+  it: "Nell'adattare, un'immagine più piccola della finestra cresce fino a riempirla."
+"settings.wheel":
+  en: "Mouse wheel"
+  es: "Rueda del ratón"
+  gl: "Roda do rato"
+  it: "Rotella del mouse"
+"settings.wheel_detail":
+  en: "With Ctrl it always does the opposite."
+  es: "Con Ctrl hace siempre lo contrario."
+  gl: "Con Ctrl fai sempre o contrario."
+  it: "Con Ctrl fa sempre il contrario."
+"settings.wheel.zoom":
+  en: "Zoom"
+  es: "Zoom"
+  gl: "Zoom"
+  it: "Zoom"
+"settings.wheel.step":
+  en: "Change image"
+  es: "Pasar de imagen"
+  gl: "Pasar de imaxe"
+  it: "Cambia immagine"
+"settings.background":
+  en: "Background"
+  es: "Fondo"
+  gl: "Fondo"
+  it: "Sfondo"
+"settings.background_detail":
+  en: "What surrounds the image in the window. In full screen it is black."
+  es: "Lo que rodea a la imagen en la ventana. En pantalla completa es negro."
+  gl: "O que rodea a imaxe na xanela. En pantalla completa é negro."
+  it: "Ciò che circonda l'immagine nella finestra. A schermo intero è nero."
+"settings.background.theme":
+  en: "Theme"
+  es: "Del tema"
+  gl: "Do tema"
+  it: "Del tema"
+"settings.background.black":
+  en: "Black"
+  es: "Negro"
+  gl: "Negro"
+  it: "Nero"
+"settings.background.white":
+  en: "White"
+  es: "Blanco"
+  gl: "Branco"
+  it: "Bianco"
+"settings.checkerboard":
+  en: "Checkerboard in transparent parts"
+  es: "Cuadrícula en las transparencias"
+  gl: "Cuadrícula nas transparencias"
+  it: "Scacchiera nelle trasparenze"
+"settings.checkerboard_detail":
+  en: "It shows behind the PNG, WebP and SVG images with transparent parts."
+  es: "Se ve detrás de los PNG, WebP y SVG con partes transparentes."
+  gl: "Vese detrás dos PNG, WebP e SVG con partes transparentes."
+  it: "Si vede dietro ai PNG, WebP e SVG con parti trasparenti."
+"settings.color_profile":
+  en: "Use the color profile"
+  es: "Usar el perfil de color"
+  gl: "Usar o perfil de cor"
+  it: "Usa il profilo di colore"
+"settings.color_profile_detail":
+  en: "Applies the ICC profile of the photo. Without it, it is read as sRGB."
+  es: "Aplica el perfil ICC de la foto. Sin él se trata como sRGB."
+  gl: "Aplica o perfil ICC da foto. Sen el trátase como sRGB."
+  it: "Applica il profilo ICC della foto. Senza, viene letta come sRGB."
+"settings.wrap":
+  en: "Go back to the first image after the last"
+  es: "Volver a la primera tras la última"
+  gl: "Volver á primeira tras a última"
+  it: "Torna alla prima dopo l'ultima"
+"settings.wrap_detail":
+  en: "Without it, the right arrow stops at the end of the folder."
+  es: "Si no, la flecha derecha se para al final de la carpeta."
+  gl: "Se non, a frecha dereita para ao final do cartafol."
+  it: "Altrimenti la freccia destra si ferma alla fine della cartella."
+"settings.seconds":
+  en: "Time for each image"
+  es: "Tiempo para cada imagen"
+  gl: "Tempo para cada imaxe"
+  it: "Tempo per ogni immagine"
+"settings.repeat":
+  en: "Repeat"
+  es: "Repetir"
+  gl: "Repetir"
+  it: "Ripeti"
+"settings.repeat_detail":
+  en: "At the end, the slideshow starts again."
+  es: "Al terminar, la presentación vuelve a empezar."
+  gl: "Ao rematar, a presentación volve empezar."
+  it: "Alla fine la presentazione ricomincia."
+"settings.names":
+  en: "Show the name and the date"
+  es: "Mostrar el nombre y la fecha"
+  gl: "Amosar o nome e a data"
+  it: "Mostra il nome e la data"
+"settings.names_detail":
+  en: "They show with the controls when the mouse moves."
+  es: "Aparecen con los controles al mover el ratón."
+  gl: "Aparecen cos controis ao mover o rato."
+  it: "Appaiono con i controlli quando si muove il mouse."
+"settings.formats":
+  en: "Formats"
+  es: "Formatos"
+  gl: "Formatos"
+  it: "Formati"
+"settings.quality":
+  en: "JPEG quality"
+  es: "Calidad al guardar JPEG"
+  gl: "Calidade ao gardar JPEG"
+  it: "Qualità dei JPEG"
+"settings.quality_detail":
+  en: "Rotating and flipping lose no quality. Cropping and resizing do."
+  es: "Girar y voltear no pierden calidad. Recortar y cambiar el tamaño sí."
+  gl: "Xirar e voltear non perden calidade. Recortar e cambiar o tamaño si."
+  it: "Ruotare e capovolgere non perdono qualità. Ritagliare e ridimensionare sì."
+"settings.keep_data":
+  en: "Keep the data of the photo"
+  es: "Conservar los datos de la foto"
+  gl: "Conservar os datos da foto"
+  it: "Conserva i dati della foto"
+"settings.keep_data_detail":
+  en: "The date, the camera and the place stay in the file when saving."
+  es: "Fecha, cámara y lugar siguen en el archivo al guardar."
+  gl: "Data, cámara e lugar seguen no ficheiro ao gardar."
+  it: "Data, fotocamera e luogo restano nel file al salvataggio."
+"settings.confirm_trash":
+  en: "Ask before moving to the trash"
+  es: "Preguntar antes de mover a la papelera"
+  gl: "Preguntar antes de mover ao lixo"
+  it: "Chiedi prima di spostare nel cestino"
+"settings.confirm_trash_detail":
+  en: "Without asking, it can be undone with Ctrl+Z."
+  es: "Sin preguntar, se puede deshacer con Ctrl+Z."
+  gl: "Sen preguntar, pódese desfacer con Ctrl+Z."
+  it: "Senza chiedere, si può annullare con Ctrl+Z."
+"settings.see_shortcuts":
+  en: "See them"
+  es: "Verlos"
+  gl: "Velos"
+  it: "Vedile"
+"settings.shortcuts_detail":
+  en: "The keys of the image work while no field is being written."
+  es: "Las teclas de la imagen funcionan mientras no se escribe en un campo."
+  gl: "As teclas da imaxe funcionan mentres non se escribe nun campo."
+  it: "I tasti dell'immagine funzionano quando non si scrive in un campo."
+"about.detail":
+  en: "A light image viewer. It sends nothing to the internet."
+  es: "Un visor de imágenes ligero. No envía nada a internet."
+  gl: "Un visor de imaxes lixeiro. Non envía nada a internet."
+  it: "Un visualizzatore di immagini leggero. Non invia nulla a internet."

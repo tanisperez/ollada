@@ -1,0 +1,227 @@
+# Actions, their keys and the menus. Rules and glossary: docs/i18n.md
+_version: 2
+"action.open_image":
+  en: "Open an image…"
+  es: "Abrir una imagen…"
+  gl: "Abrir unha imaxe…"
+  it: "Apri un'immagine…"
+"action.open_folder":
+  en: "Open a folder…"
+  es: "Abrir una carpeta…"
+  gl: "Abrir un cartafol…"
+  it: "Apri una cartella…"
+"action.recent_folders":
+  en: "Recent folders"
+  es: "Carpetas recientes"
+  gl: "Cartafoles recentes"
+  it: "Cartelle recenti"
+"action.refresh":
+  en: "Refresh the folder"
+  es: "Actualizar la carpeta"
+  gl: "Actualizar o cartafol"
+  it: "Aggiorna la cartella"
+"action.previous":
+  en: "Previous image"
+  es: "Imagen anterior"
+  gl: "Imaxe anterior"
+  it: "Immagine precedente"
+"action.next":
+  en: "Next image"
+  es: "Imagen siguiente"
+  gl: "Imaxe seguinte"
+  it: "Immagine successiva"
+"action.first":
+  en: "First image"
+  es: "Primera imagen"
+  gl: "Primeira imaxe"
+  it: "Prima immagine"
+"action.last":
+  en: "Last image"
+  es: "Última imagen"
+  gl: "Última imaxe"
+  it: "Ultima immagine"
+"action.mode":
+  en: "View or browse"
+  es: "Ver o explorar"
+  gl: "Ver ou explorar"
+  it: "Visualizza o sfoglia"
+"action.go_up":
+  en: "Go to the parent folder"
+  es: "Ir a la carpeta superior"
+  gl: "Ir ao cartafol superior"
+  it: "Vai alla cartella superiore"
+"action.full_screen":
+  en: "Full screen"
+  es: "Pantalla completa"
+  gl: "Pantalla completa"
+  it: "Schermo intero"
+"action.leave_full_screen":
+  en: "Leave full screen"
+  es: "Salir de pantalla completa"
+  gl: "Saír de pantalla completa"
+  it: "Esci da schermo intero"
+"action.slideshow":
+  en: "Slideshow"
+  es: "Presentación"
+  gl: "Presentación"
+  it: "Presentazione"
+"action.film":
+  en: "Thumbnails"
+  es: "Miniaturas"
+  gl: "Miniaturas"
+  it: "Miniature"
+"action.info":
+  en: "Information"
+  es: "Información"
+  gl: "Información"
+  it: "Informazioni"
+"action.edit":
+  en: "Edit"
+  es: "Editar"
+  gl: "Editar"
+  it: "Modifica"
+"action.more":
+  en: "More actions"
+  es: "Más acciones"
+  gl: "Máis accións"
+  it: "Altre azioni"
+"action.zoom_in":
+  en: "Zoom in"
+  es: "Acercar"
+  gl: "Achegar"
+  it: "Ingrandisci"
+"action.zoom_out":
+  en: "Zoom out"
+  es: "Alejar"
+  gl: "Afastar"
+  it: "Riduci"
+"action.rotate_right":
+  en: "Rotate right"
+  es: "Girar a la derecha"
+  gl: "Xirar á dereita"
+  it: "Ruota a destra"
+"action.rotate_left":
+  en: "Rotate left"
+  es: "Girar a la izquierda"
+  gl: "Xirar á esquerda"
+  it: "Ruota a sinistra"
+"action.flip_across":
+  en: "Flip horizontally"
+  es: "Voltear en horizontal"
+  gl: "Voltear en horizontal"
+  it: "Capovolgi in orizzontale"
+"action.flip_down":
+  en: "Flip vertically"
+  es: "Voltear en vertical"
+  gl: "Voltear en vertical"
+  it: "Capovolgi in verticale"
+"action.copy_image":
+  en: "Copy the image"
+  es: "Copiar la imagen"
+  gl: "Copiar a imaxe"
+  it: "Copia l'immagine"
+"action.copy_files":
+  en: "Copy the files"
+  es: "Copiar los archivos"
+  gl: "Copiar os ficheiros"
+  it: "Copia i file"
+"action.copy_path":
+  en: "Copy the path"
+  es: "Copiar la ruta"
+  gl: "Copiar a ruta"
+  it: "Copia il percorso"
+"action.show_in_folder":
+  en: "Show in the folder"
+  es: "Mostrar en la carpeta"
+  gl: "Amosar no cartafol"
+  it: "Mostra nella cartella"
+"action.rename":
+  en: "Rename…"
+  es: "Cambiar el nombre…"
+  gl: "Cambiar o nome…"
+  it: "Rinomina…"
+"action.trash":
+  en: "Move to the trash"
+  es: "Mover a la papelera"
+  gl: "Mover ao lixo"
+  it: "Sposta nel cestino"
+"action.undo":
+  en: "Undo"
+  es: "Deshacer"
+  gl: "Desfacer"
+  it: "Annulla"
+"action.save":
+  en: "Save"
+  es: "Guardar"
+  gl: "Gardar"
+  it: "Salva"
+"action.save_as":
+  en: "Save as…"
+  es: "Guardar como…"
+  gl: "Gardar como…"
+  it: "Salva con nome…"
+"action.select_all":
+  en: "Select all"
+  es: "Seleccionar todo"
+  gl: "Seleccionar todo"
+  it: "Seleziona tutto"
+"action.shortcuts":
+  en: "Keyboard shortcuts"
+  es: "Atajos de teclado"
+  gl: "Atallos de teclado"
+  it: "Scorciatoie da tastiera"
+"shortcuts.move":
+  en: "Move around"
+  es: "Moverse"
+  gl: "Moverse"
+  it: "Spostarsi"
+"shortcuts.show":
+  en: "Show"
+  es: "Mostrar"
+  gl: "Amosar"
+  it: "Mostrare"
+"shortcuts.zoom":
+  en: "Zoom"
+  es: "Zoom"
+  gl: "Zoom"
+  it: "Zoom"
+"shortcuts.image":
+  en: "Image"
+  es: "Imagen"
+  gl: "Imaxe"
+  it: "Immagine"
+"open.image_title":
+  en: "Open an image"
+  es: "Abrir una imagen"
+  gl: "Abrir unha imaxe"
+  it: "Apri un'immagine"
+"open.folder_title":
+  en: "Open a folder"
+  es: "Abrir una carpeta"
+  gl: "Abrir un cartafol"
+  it: "Apri una cartella"
+"switcher.tooltip":
+  en: "Change folder"
+  es: "Cambiar de carpeta"
+  gl: "Cambiar de cartafol"
+  it: "Cambia cartella"
+"switcher.none":
+  en: "Open a folder"
+  es: "Abrir una carpeta"
+  gl: "Abrir un cartafol"
+  it: "Apri una cartella"
+"switcher.selection":
+  en: "Chosen images"
+  es: "Imágenes elegidas"
+  gl: "Imaxes elixidas"
+  it: "Immagini scelte"
+"switcher.recents":
+  en: "Recent"
+  es: "Recientes"
+  gl: "Recentes"
+  it: "Recenti"
+"switcher.placeholder":
+  en: "Find a folder or type a path"
+  es: "Buscar una carpeta o escribir una ruta"
+  gl: "Buscar un cartafol ou escribir unha ruta"
+  it: "Cerca una cartella o scrivi un percorso"

@@ -9,6 +9,7 @@ authors.workspace = true
 
 [dependencies]
 ollada-core = { path = "../ollada-core" }
+arboard = { workspace = true }
 chrono = { workspace = true }
 image = { workspace = true }
 kamadak-exif = { workspace = true }
