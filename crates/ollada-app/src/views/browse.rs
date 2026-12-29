@@ -93,7 +93,7 @@ impl AppView {
             ),
         };
         let grid = self.grid_for(width);
-        let offset = -f32::from(self.grid_scroll.offset().y);
+        let offset = grid.inside(-f32::from(self.grid_scroll.offset().y), height);
         let folders: Vec<AnyElement> = (0..self.folders.len())
             .filter(|index| {
                 let top = grid.folder_place(*index).1;

@@ -134,7 +134,13 @@ impl Grid {
     /// The offset that leaves an image `y` under the top of a window `height` tall.
     pub fn keep(&self, anchor: Anchor, y: f32, height: f32) -> f32 {
         let at = self.place(anchor.index).1 + anchor.part * self.row_height() - anchor.over;
-        (at - y).clamp(0.0, (self.height() - height).max(0.0))
+        self.inside(at - y, height)
+    }
+
+    /// An offset without what passes the ends. gpui takes it away too, but after the view has
+    /// chosen what to draw.
+    pub fn inside(&self, offset: f32, height: f32) -> f32 {
+        offset.clamp(0.0, (self.height() - height).max(0.0))
     }
 
     /// The offset that shows an image, `None` when it already does.
@@ -223,6 +229,16 @@ mod tests {
         let large = grid(300.0);
         assert_eq!(large.keep(last, 0.0, 700.0), large.height() - 700.0);
         assert_eq!(Grid::new(1200.0, 210.0, 1, 0).anchor(0.0, 0.0), None);
+    }
+
+    #[test]
+    fn past_the_end_the_last_images_show() {
+        let grid = Grid::new(1200.0, 210.0, 0, 100);
+        let offset = grid.inside(90_000.0, 700.0);
+        assert_eq!(offset, grid.height() - 700.0);
+        assert_eq!(grid.on_screen(offset, 700.0).end, 100);
+        assert_eq!(grid.inside(-50.0, 700.0), 0.0);
+        assert_eq!(Grid::new(1200.0, 210.0, 0, 1).inside(50.0, 700.0), 0.0);
     }
 
     #[test]

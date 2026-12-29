@@ -15,10 +15,12 @@ pub fn width(count: usize) -> f32 {
     2.0 * FILM_PADDING + count as f32 * STEP - FILM_GAP
 }
 
-/// The images of a strip `width` wide scrolled by `offset`, with one more at each side.
-pub fn on_screen(offset: f32, width: f32, count: usize) -> Range<usize> {
+/// The images of a strip `room` wide scrolled by `offset`, with one more at each side.
+pub fn on_screen(offset: f32, room: f32, count: usize) -> Range<usize> {
+    // gpui takes away what passes the ends, but after the view has chosen what to draw.
+    let offset = offset.clamp(0.0, (width(count) - room).max(0.0));
     let first = ((offset - FILM_PADDING) / STEP).floor().max(1.0) as usize - 1;
-    let last = ((offset + width) / STEP).ceil().max(0.0) as usize + 1;
+    let last = ((offset + room) / STEP).ceil().max(0.0) as usize + 1;
     first.min(count)..last.min(count)
 }
 
@@ -38,6 +40,10 @@ mod tests {
         let far = on_screen(9000.0, 1200.0, 100_000);
         assert!(far.len() < 17 && far.contains(&95), "{far:?}");
         assert_eq!(on_screen(0.0, 1200.0, 0), 0..0);
+        assert!(
+            on_screen(90_000.0, 1200.0, 100).contains(&99),
+            "past the end"
+        );
     }
 
     #[test]
