@@ -43,6 +43,21 @@ screen is being read.
 The key of an image in memory is its path, its date, its changes and the color setting. A save or a
 change makes another key, and the old picture stays on screen until the new one is ready.
 
+## Thumbnails
+
+`ollada_image::thumbnail` gives the small pictures of the strip and of the grid. On Linux it uses the
+folder that the applications of the desktop share (`cache.rs`, the freedesktop specification):
+
+1. The grid needs the thumbnail of `beach.jpg`. Its name on disk is the MD5 of `file:///.../beach.jpg`.
+2. It is looked for in `x-large` (512 pixels) and then in `xx-large`. The date and the bytes written
+   inside have to be the ones of the photo now.
+3. When it is not there, the photo is read and its thumbnail is written in `x-large`, under another
+   name first.
+
+An image with changes that are not saved, a drawing, an image of 512 pixels or less, and every image
+while the color profile is off are always read from their file. Nothing removes old thumbnails: the
+folder belongs to the desktop. Windows has no such folder, so there they live only in memory.
+
 ## Changing an image
 
 An `Edit` is a turn, a crop and a size, in that order. The window keeps one for each changed image,
@@ -81,4 +96,5 @@ changes that are not saved asks first.
 | `settings.toml` | config folder (`~/.config/ollada`, `%APPDATA%\ollada`) | every setting |
 | `recents.toml` | config folder | the last 20 folders |
 | `window.toml` | config folder | the size of the window and whether it was maximized |
+| `<MD5>.png` | `~/.cache/thumbnails/x-large`, only on Linux | the thumbnails, shared with the other applications |
 | `ollada.log` | `~/.local/state/ollada`, `%LOCALAPPDATA%\Ollada\logs` | the log, rotated at 5 MB, 10 files |

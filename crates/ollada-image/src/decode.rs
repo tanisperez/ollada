@@ -133,18 +133,25 @@ pub fn load(path: &Path, want: Want, edit: &Edit, color: bool) -> Result<Loaded,
     })
 }
 
-/// The picture of an image at most `side` pixels wide and high, for the thumbnails.
+/// The picture of an image at most `side` pixels wide and high, always read from its file. See
+/// [`crate::thumbnail`].
 pub fn thumbnail(path: &Path, side: u32, edit: &Edit, color: bool) -> Result<Loaded, ImageError> {
     let mut loaded = load(path, Want::Fit(side, side), edit, color)?;
     loaded.frames = Vec::new();
-    if let Some(level) = loaded.levels.first_mut()
-        && level.width().max(level.height()) > side
-    {
-        *level = DynamicImage::ImageRgba8(std::mem::take(level))
-            .resize(side, side, imageops::FilterType::Triangle)
-            .into_rgba8();
+    if let Some(level) = loaded.levels.first_mut() {
+        *level = shrunk(std::mem::take(level), side);
     }
     Ok(loaded)
+}
+
+/// The same pixels, at most `side` wide and high.
+pub(crate) fn shrunk(pixels: Pixels, side: u32) -> Pixels {
+    if pixels.width().max(pixels.height()) <= side {
+        return pixels;
+    }
+    DynamicImage::ImageRgba8(pixels)
+        .resize(side, side, imageops::FilterType::Triangle)
+        .into_rgba8()
 }
 
 /// The picture as it is in the file, how the camera was held and its color profile.

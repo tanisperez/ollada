@@ -36,7 +36,7 @@ read the live page before changing it or writing UI, never a local copy.
 
 - The button that empties the thumbnails is not there: the folder is shared with other applications.
 - The pointer does not hide in full screen: gpui cannot do it.
-- "Open with", the default viewer, the wallpaper and the thumbnails on disk wait for their issues.
+- "Open with", the default viewer and the wallpaper wait for their issues.
 
 ## Architecture
 
@@ -58,7 +58,7 @@ no gpui), `ollada-cli`, and `ollada-app` with `state/` and `views/`.
 ## Dependencies to watch
 
 The ones that read files of other people: `image` with its decoders (`zune-jpeg`, `png`, `gif`,
-`image-webp`, `tiff`), `resvg` and `usvg`, `kamadak-exif` and `moxcms`.
+`image-webp`, `tiff`), `png` for the shared thumbnails, `resvg` and `usvg`, `kamadak-exif` and `moxcms`.
 
 ## Testing
 

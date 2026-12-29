@@ -19,6 +19,12 @@ resvg = { workspace = true }
 thiserror = { workspace = true }
 trash = { workspace = true }
 
+# The thumbnails that the applications of the desktop share.
+[target.'cfg(target_os = "linux")'.dependencies]
+dirs = { workspace = true }
+md-5 = { workspace = true }
+png = { workspace = true }
+
 [dev-dependencies]
 pretty_assertions = { workspace = true }
 tempfile = { workspace = true }

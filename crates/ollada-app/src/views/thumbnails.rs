@@ -8,7 +8,7 @@ use std::time::{Instant, SystemTime};
 
 use gpui_kit::*;
 use ollada_core::{Edit, Item};
-use ollada_image::{cut, decode};
+use ollada_image::cut;
 
 use super::pictures::{SLOW, render_image};
 use super::root::AppView;
@@ -144,7 +144,7 @@ impl AppView {
             let (path, _, edit) = key.clone();
             let color = self.settings.color_profile;
             let read = cx.background_spawn(async move {
-                let loaded = decode::thumbnail(&path, SIDE, &edit, color)?;
+                let loaded = ollada_image::thumbnail(&path, SIDE, &edit, color)?;
                 let size = loaded.size;
                 let small = loaded.levels.into_iter().next().map(cut::cut);
                 let pixels = small.into_iter().flatten().next().map(|piece| piece.pixels);
