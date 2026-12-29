@@ -107,6 +107,8 @@ impl Gallery {
             ..Self::default()
         };
         gallery.sort();
+        // Sorting keeps the current one, which until now is only the first that was read.
+        gallery.current = 0;
         gallery
     }
 
@@ -300,6 +302,18 @@ mod tests {
 
     fn shown(gallery: &Gallery) -> &str {
         gallery.current().map_or("", |item| item.name.as_str())
+    }
+
+    #[test]
+    fn a_folder_opens_at_its_first_image() {
+        // The disk gives the files in any order.
+        let items = vec![item("c.jpg", 1), item("a.jpg", 1), item("b.jpg", 1)];
+        let gallery = Gallery::new(items, Sorting::default());
+        assert_eq!(gallery.index(), 0);
+        assert_eq!(
+            gallery.current().map(|item| item.name.as_str()),
+            Some("a.jpg")
+        );
     }
 
     #[test]
