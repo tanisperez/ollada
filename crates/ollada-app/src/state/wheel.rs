@@ -1,4 +1,4 @@
-//! What the wheel of the mouse and the touchpad do over the image.
+//! What the wheel of the mouse and the touchpad do over the image and the grid.
 
 use ollada_core::zoom::STEP;
 
@@ -52,6 +52,18 @@ impl Reader {
         }
     }
 
+    /// The columns a grid gains or, when negative, loses: up makes its images larger.
+    pub fn columns(&mut self, scroll: Scroll) -> isize {
+        let act = match scroll {
+            Scroll::Notches(_, y) => self.step(y, 1.0),
+            Scroll::Fingers(_, y) => self.step(y, SWIPE),
+        };
+        match act {
+            Act::Step(by) => by,
+            _ => 0,
+        }
+    }
+
     fn step(&mut self, by: f32, size: f32) -> Act {
         // A change of direction starts again.
         if self.left * by < 0.0 {
@@ -95,6 +107,15 @@ mod tests {
             panic!("it zooms");
         };
         assert!(factor < 1.0);
+    }
+
+    #[test]
+    fn up_leaves_fewer_columns() {
+        let mut reader = Reader::default();
+        assert_eq!(reader.columns(Scroll::Notches(0.0, 1.0)), -1);
+        assert_eq!(reader.columns(Scroll::Notches(0.0, -2.0)), 2);
+        assert_eq!(reader.columns(Scroll::Fingers(0.0, -60.0)), 0);
+        assert_eq!(reader.columns(Scroll::Fingers(0.0, -60.0)), 1);
     }
 
     #[test]

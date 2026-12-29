@@ -23,7 +23,7 @@ use crate::state::settings::Settings;
 use crate::state::wheel::Reader;
 use crate::theme::PaletteExt;
 
-use super::browse::Move;
+use super::browse::{Held, Move};
 use super::edit_panel::Fields;
 use super::files::{Rename, Toast};
 use super::full_screen::FullScreen;
@@ -145,6 +145,10 @@ pub struct AppView {
     /// The widths the strip and the grid were drawn with last. Zero when they are not on screen.
     pub(super) film_width: Rc<Cell<f32>>,
     pub(super) grid_width: Rc<Cell<f32>>,
+    /// The image that stays under the pointer while the wheel changes the size of the grid.
+    pub(super) grid_held: Option<Held>,
+    /// Saves that size once the wheel stops.
+    pub(super) grid_saving: Option<Task<()>>,
     pub(super) zoom_slider: Entity<SliderState>,
     pub(super) grid_slider: Entity<SliderState>,
     pub(super) settings_page: SettingsPage,
@@ -218,6 +222,8 @@ impl AppView {
             grid_scroll: ScrollHandle::new(),
             film_width: Rc::default(),
             grid_width: Rc::default(),
+            grid_held: None,
+            grid_saving: None,
             zoom_slider: Self::new_zoom_slider(window, cx),
             grid_slider: Self::new_grid_slider(settings.grid_size, window, cx),
             settings_page: SettingsPage::default(),

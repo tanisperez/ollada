@@ -1,5 +1,7 @@
 //! The grid of a folder: the folders inside it and its images.
 
+use std::time::Duration;
+
 use gpui_kit::assets::IconName;
 use gpui_kit::component::menu::ContextMenuExt as _;
 use gpui_kit::component::*;
@@ -8,15 +10,28 @@ use gpui_kit::*;
 use rust_i18n::t;
 use telaio_ui::components::{EmptyState, ScrollbarOverlay};
 
-use crate::state::grid::Grid;
+use crate::state::grid::{Anchor, Grid, resized};
 use crate::state::launch::Target;
 use crate::state::locale::plural;
+use crate::state::wheel::{NOTCH, Scroll};
 use crate::theme::PaletteExt;
 use crate::theme::metrics::{FOLDER_HEIGHT, FOLDER_WIDTH, RADIUS_MD};
 
 use super::root::{AppView, Mode};
 use super::thumbnails::Thumbnail;
 use super::widgets::{changed_dot, on_new_width};
+
+/// How long after the last turn of the wheel the new size is saved.
+const SETTLED: Duration = Duration::from_millis(400);
+
+/// The image that `Ctrl` and the wheel keep under the pointer, turn after turn.
+#[derive(Clone, Copy)]
+pub(super) struct Held {
+    anchor: Anchor,
+    pointer: Point<Pixels>,
+    /// Where the grid was left. Another place means that it moved since.
+    offset: Pixels,
+}
 
 /// Where the pointer selects from.
 #[derive(Clone, Copy)]
@@ -105,6 +120,9 @@ impl AppView {
                         div()
                             .relative()
                             .h(px(grid.height()))
+                            .min_h_full()
+                            // Here and not in the grid, whose own scroll goes after this one.
+                            .on_scroll(cx.listener(Self::scroll_grid))
                             .children(folders)
                             .children(images),
                     )
@@ -131,6 +149,51 @@ impl AppView {
                 }
             })
             .into_any_element()
+    }
+
+    /// `Ctrl` and the wheel change the size of the thumbnails, a column each time. The image under
+    /// the pointer stays there.
+    fn scroll_grid(&mut self, event: &ScrollEvent, window: &mut Window, cx: &mut Context<Self>) {
+        if !event.modifiers.control {
+            return;
+        }
+        cx.stop_propagation();
+        let by = self.wheel.columns(match event.delta {
+            ScrollDelta::Lines(delta) => Scroll::Notches(delta.x / NOTCH, delta.y / NOTCH),
+            ScrollDelta::Pixels(delta) => Scroll::Fingers(delta.x.into(), delta.y.into()),
+        });
+        let bounds = self.grid_scroll.bounds();
+        let width = f32::from(bounds.size.width);
+        let (Some(grid), Some(size)) = (self.grid(), resized(width, self.settings.grid_size, by))
+        else {
+            return;
+        };
+        let at = event.position - bounds.origin;
+        let offset = self.grid_scroll.offset().y;
+        let anchor = match self.grid_held {
+            Some(held) if held.pointer == event.position && held.offset == offset => {
+                Some(held.anchor)
+            }
+            _ => grid.anchor(at.x.into(), f32::from(at.y - offset)),
+        };
+        self.settings.grid_size = size;
+        self.grid_slider
+            .update(cx, |slider, cx| slider.set_value(size, window, cx));
+        if let Some(anchor) = anchor {
+            let height = f32::from(bounds.size.height);
+            let offset = px(-self.grid_for(width).keep(anchor, at.y.into(), height));
+            self.grid_scroll.set_offset(point(px(0.0), offset));
+            self.grid_held = Some(Held {
+                anchor,
+                pointer: event.position,
+                offset,
+            });
+        }
+        self.grid_saving = Some(cx.spawn(async move |this, cx| {
+            cx.background_executor().timer(SETTLED).await;
+            let _ = this.update(cx, |view, cx| view.save_settings(cx));
+        }));
+        cx.notify();
     }
 
     fn render_folder(&self, index: usize, grid: &Grid, cx: &mut Context<Self>) -> AnyElement {
