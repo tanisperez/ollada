@@ -30,6 +30,7 @@ settings.
 | Notice of unsaved changes | 42 |
 | Bar of the full screen | 46, at 26 from the bottom |
 | Folder in the grid | 46 |
+| Ring of an image being read | 32, 24 in the grid, 16 in the strip |
 
 In a narrow window the name of the image leaves the title bar, the details leave the status bar, and
 the path of the folder becomes its name.

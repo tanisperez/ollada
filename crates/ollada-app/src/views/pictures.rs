@@ -17,8 +17,8 @@ use super::root::{AppView, Mode};
 
 /// Images read at the same time: a key held down leaves one behind, and the last still starts.
 const WORKERS: usize = 2;
-/// An image that takes longer than this to read says so.
-const SLOW: Duration = Duration::from_millis(500);
+/// An image that takes longer than this to read shows a ring. A faster one would only flicker.
+pub(super) const SLOW: Duration = Duration::from_millis(200);
 
 /// A piece of a copy of an image, ready for the graphics card.
 struct Tile {

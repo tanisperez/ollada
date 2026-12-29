@@ -8,12 +8,13 @@ use gpui_kit::*;
 use crate::state::strip;
 use crate::theme::PaletteExt;
 use crate::theme::metrics::{
-    FILM_CELL_HEIGHT, FILM_CELL_WIDTH, FILM_HEIGHT, FILM_THUMB_HEIGHT, FILM_THUMB_WIDTH, RADIUS_XS,
+    FILM_CELL_HEIGHT, FILM_CELL_WIDTH, FILM_HEIGHT, FILM_SPINNER, FILM_THUMB_HEIGHT,
+    FILM_THUMB_WIDTH, RADIUS_XS,
 };
 
 use super::root::AppView;
 use super::thumbnails::Thumbnail;
-use super::widgets::{changed_dot, on_new_width};
+use super::widgets::{changed_dot, on_new_width, reading};
 
 impl AppView {
     pub(super) fn render_film(&mut self, cx: &mut Context<Self>) -> AnyElement {
@@ -38,6 +39,7 @@ impl AppView {
                         .rounded(px(RADIUS_XS))
                         .into_any_element(),
                     Thumbnail::Pending => div().into_any_element(),
+                    Thumbnail::Slow => reading(FILM_SPINNER, palette.fg_muted).into_any_element(),
                     Thumbnail::Failed => Icon::new(IconName::ImageOff)
                         .with_size(px(18.0))
                         .text_color(palette.fg_muted)
@@ -65,6 +67,7 @@ impl AppView {
                     })
                     .child(
                         div()
+                            .relative()
                             .w(px(FILM_THUMB_WIDTH))
                             .h(px(FILM_THUMB_HEIGHT))
                             .flex()

@@ -60,6 +60,11 @@ pub const FOLDER_WIDTH: f32 = 200.0;
 pub const FOLDER_HEIGHT: f32 = 46.0;
 pub const FOLDER_GAP: f32 = 10.0;
 
+/// The ring that turns while an image is read: over the whole window, in the grid and in the strip.
+pub const STAGE_SPINNER: f32 = 32.0;
+pub const GRID_SPINNER: f32 = 24.0;
+pub const FILM_SPINNER: f32 = 16.0;
+
 /// The controls of the full screen.
 pub const CONTROLS_HEIGHT: f32 = 46.0;
 pub const CONTROLS_BUTTON: f32 = 34.0;

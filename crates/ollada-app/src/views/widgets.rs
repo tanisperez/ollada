@@ -4,8 +4,11 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use gpui_kit::assets::IconName;
+use gpui_kit::component::Sizable as _;
+use gpui_kit::component::spinner::Spinner;
 use gpui_kit::prelude::*;
 use gpui_kit::*;
+use rust_i18n::t;
 use telaio_ui::components::IconButton;
 
 use crate::theme::Palette;
@@ -31,6 +34,27 @@ pub(super) fn divider(height: f32, palette: &Palette) -> Div {
         .w(px(1.0))
         .h(px(height))
         .bg(palette.border)
+}
+
+/// The ring of an image that is being read, in the middle of its place. It asks for frames while it
+/// is there, so it goes only where something is really being read.
+pub(super) fn reading(size: f32, color: Hsla) -> impl IntoElement {
+    div()
+        .id("reading")
+        .role(Role::ProgressIndicator)
+        .aria_label(t!("view.reading"))
+        .absolute()
+        .inset_0()
+        .flex()
+        .items_center()
+        .justify_center()
+        .child(
+            Spinner::new()
+                .icon(IconName::LoaderCircle)
+                .with_size(px(size))
+                .color(color)
+                .ease(|turn| turn),
+        )
 }
 
 pub(super) fn title_button(id: &'static str, icon: IconName) -> IconButton {

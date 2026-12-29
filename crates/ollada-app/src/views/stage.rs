@@ -16,7 +16,7 @@ use crate::actions::*;
 use crate::state::settings::Background as Around;
 use crate::state::wheel::{Act, NOTCH, Scroll};
 use crate::theme::metrics::{
-    ARROW_INSET, ARROW_SIZE, CHECKER_SIZE, MAP_INSET, MAP_LONG, MAP_SHORT, RADIUS_MD,
+    ARROW_INSET, ARROW_SIZE, CHECKER_SIZE, MAP_INSET, MAP_LONG, MAP_SHORT, RADIUS_MD, STAGE_SPINNER,
 };
 use crate::theme::{Palette, PaletteExt, over};
 
@@ -24,6 +24,7 @@ use super::crop;
 use super::pictures::{Current, Picture};
 use super::root::{AppView, Drag};
 use super::thumbnails::Thumbnail;
+use super::widgets::reading;
 
 /// The `group` of the image, so its arrows show while the pointer is over it.
 const STAGE: &str = "stage";
@@ -136,16 +137,12 @@ impl AppView {
             }))
             .child(self.render_canvas(scene, window, cx))
             .when(waiting && self.pictures.slow, |stage| {
-                stage.child(
-                    div()
-                        .absolute()
-                        .size_full()
-                        .flex()
-                        .items_center()
-                        .justify_center()
-                        .text_color(palette.fg_muted)
-                        .child(t!("view.reading")),
-                )
+                let color = match self.settings.background {
+                    Around::Theme if !full => palette.fg_muted,
+                    Around::White if !full => over::spinner(true),
+                    _ => over::spinner(false),
+                };
+                stage.child(reading(STAGE_SPINNER, color))
             })
             .children(map)
             .when(cropping.is_none(), |stage| {

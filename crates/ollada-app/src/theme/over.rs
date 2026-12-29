@@ -50,6 +50,11 @@ pub fn controls_pressed() -> Hsla {
     hsla(0.0, 0.0, 1.0, 0.18)
 }
 
+/// The ring of an image that is being read, on the white of the settings or on black.
+pub fn spinner(on_white: bool) -> Hsla {
+    hsla(0.0, 0.0, if on_white { 0.4 } else { 0.64 }, 1.0)
+}
+
 /// What a crop leaves out.
 pub fn cropped_out() -> Hsla {
     hsla(0.0, 0.0, 0.04, 0.66)

@@ -15,11 +15,11 @@ use crate::state::launch::Target;
 use crate::state::locale::plural;
 use crate::state::wheel::{NOTCH, Scroll};
 use crate::theme::PaletteExt;
-use crate::theme::metrics::{FOLDER_HEIGHT, FOLDER_WIDTH, RADIUS_MD};
+use crate::theme::metrics::{FOLDER_HEIGHT, FOLDER_WIDTH, GRID_SPINNER, RADIUS_MD};
 
 use super::root::{AppView, Mode};
 use super::thumbnails::Thumbnail;
-use super::widgets::{changed_dot, on_new_width};
+use super::widgets::{changed_dot, on_new_width, reading};
 
 /// How long after the last turn of the wheel the new size is saved.
 const SETTLED: Duration = Duration::from_millis(400);
@@ -256,6 +256,7 @@ impl AppView {
                 .object_fit(ObjectFit::Contain)
                 .into_any_element(),
             Thumbnail::Pending => div().into_any_element(),
+            Thumbnail::Slow => reading(GRID_SPINNER, palette.fg_muted).into_any_element(),
             Thumbnail::Failed => Icon::new(IconName::ImageOff)
                 .with_size(px(26.0))
                 .text_color(palette.fg_muted)
