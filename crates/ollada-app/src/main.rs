@@ -34,6 +34,8 @@ const OPEN_HOOK: &str = "OLLADA_OPEN";
 
 fn main() -> ExitCode {
     let start = std::time::Instant::now();
+    // Before any photo is read: without it Linux keeps the memory of the ones already closed (#15).
+    telaio_app::memory::give_back_large_blocks();
     let arguments = match ollada_cli::start(std::env::args_os().skip(1)) {
         Ok(arguments) => arguments,
         Err(code) => return code,

@@ -35,10 +35,13 @@ selection keeps paths, not positions, so it survives sorting and a folder that c
 6. An image larger than the atlas of the graphics card is cut in pieces (`cut.rs`), which share one
    pixel at their edges so no line shows between them.
 
-What stays in memory is the current image and its two neighbors. While an image is read, its
-thumbnail shows in its place. Without one yet, a ring turns there after 200 ms (`SLOW`), as in the
-cells of the strip and of the grid. The ring asks for frames, so it exists only while something on
-screen is being read.
+While an image is read, its thumbnail shows in its place. Without one yet, a ring turns there after
+200 ms (`SLOW`), as in the cells of the strip and of the grid. The ring asks for frames, so it exists
+only while something on screen is being read.
+
+What stays in memory is the current image and its two neighbors. On Linux the rest goes back to the
+system because `main` calls `telaio_app::memory::give_back_large_blocks`: the allocator would keep
+the freed blocks of up to 32 MB.
 
 The key of an image in memory is its path, its date, its changes and the color setting. A save or a
 change makes another key, and the old picture stays on screen until the new one is ready.
