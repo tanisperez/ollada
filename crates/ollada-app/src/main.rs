@@ -12,18 +12,16 @@ mod views;
 
 rust_i18n::i18n!("locales", fallback = "en");
 
-use std::cell::Cell;
 use std::path::Path;
 use std::process::ExitCode;
-use std::rc::Rc;
 
 use gpui_kit::component::Root;
 use gpui_kit::*;
 use ollada_cli::IDENTITY;
+use telaio_app::window::{SavedSize, SizeTracker};
 use telaio_app::{logging, window};
 
 use state::settings::{LogLevel, ThemeChoice};
-use state::window::WindowState;
 use views::AppView;
 
 /// The smallest window, in logical pixels: the title bar and the zoom controls fit.
@@ -71,7 +69,7 @@ fn main() -> ExitCode {
         let mut options = window::options(cx, &IDENTITY, sizes);
         let saved = state::window::load();
         if let Some(saved) = saved {
-            options.window_bounds = Some(saved_window_bounds(&saved, sizes, cx));
+            options.window_bounds = Some(saved.bounds(sizes, cx));
         }
         cx.spawn(async move |cx| {
             let opened = cx.open_window(options, move |window, cx| {
@@ -86,7 +84,7 @@ fn main() -> ExitCode {
                         .update(cx, |view, cx| view.should_close(window, cx))
                         .unwrap_or(true)
                 });
-                remember_window_size(saved, &view, window, cx);
+                remember_window_size(saved, window, cx);
                 // Always listening: Settings can switch to "System" at any time.
                 let weak = view.downgrade();
                 window::follow_system_appearance(window, move |cx| {
@@ -123,76 +121,9 @@ fn start_log(setting: LogLevel) {
     }
 }
 
-/// Where a window with a saved size opens: centered, as the first time.
-fn saved_window_bounds(saved: &WindowState, sizes: window::WindowSizes, cx: &App) -> WindowBounds {
-    let visible = cx.primary_display().map(|display| display.visible_bounds());
-    let (width, height) = saved.fitted(
-        visible.map(|area| (f32::from(area.size.width), f32::from(area.size.height))),
-        sizes.min,
-    );
-    let size = size(px(width), px(height));
-    let bounds = match visible {
-        Some(area) => Bounds::centered_at(area.center(), size),
-        None => Bounds::new(point(px(0.0), px(0.0)), size),
-    };
-    match saved.maximized {
-        true => WindowBounds::Maximized(bounds),
-        false => WindowBounds::Windowed(bounds),
-    }
-}
-
 /// Keeps the last size in memory while it changes and saves it when the window closes.
-fn remember_window_size(
-    saved: Option<WindowState>,
-    view: &Entity<AppView>,
-    window: &mut Window,
-    cx: &mut App,
-) {
-    // On X11 gpui asks to maximize before the window is mapped, and the request is lost.
-    if saved.is_some_and(|saved| saved.maximized) && cx.compositor_name() == "X11" {
-        window.on_next_frame(|window, _| {
-            if !window.is_maximized() {
-                window.zoom_window();
-            }
-        });
-    }
-    let wayland = cx.compositor_name() == "Wayland";
-    let opened = reopening_size(wayland, window);
-    let last = Rc::new(Cell::new(saved.unwrap_or(WindowState {
-        width: opened.width.into(),
-        height: opened.height.into(),
-        maximized: false,
-    })));
-    let resized = last.clone();
-    view.update(cx, |_, cx| {
-        cx.observe_window_bounds(window, move |_, window, _| {
-            let size = reopening_size(wayland, window);
-            // A minimized window has no usable size: keep the one it had.
-            if window.is_fullscreen()
-                || !state::window::usable_size(size.width.into(), size.height.into())
-            {
-                return;
-            }
-            let mut state = resized.get();
-            state.maximized = window.is_maximized();
-            // A maximized window keeps the size it goes back to.
-            if !state.maximized {
-                state.width = size.width.into();
-                state.height = size.height.into();
-            }
-            resized.set(state);
-        })
+fn remember_window_size(saved: Option<SavedSize>, window: &mut Window, cx: &mut App) {
+    let size = SizeTracker::follow(saved, window, cx);
+    cx.on_window_closed(move |_, _| state::window::save(&size.now()))
         .detach();
-    });
-    cx.on_window_closed(move |_, _| state::window::save(&last.get()))
-        .detach();
-}
-
-/// The size that opens the window as it is now. gpui adds the shadow of the decorations around the
-/// size on X11 and takes it out of it on Wayland.
-fn reopening_size(wayland: bool, window: &Window) -> Size<Pixels> {
-    match wayland {
-        true => window.bounds().size,
-        false => window.inner_window_bounds().get_bounds().size,
-    }
 }
