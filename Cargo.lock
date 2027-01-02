@@ -4923,7 +4923,7 @@ dependencies = [
 
 [[package]]
 name = "ollada-app"
-version = "0.2.1"
+version = "0.3.0-dev"
 dependencies = [
  "chrono",
  "dirs 6.0.0",
@@ -4946,7 +4946,7 @@ dependencies = [
 
 [[package]]
 name = "ollada-cli"
-version = "0.2.1"
+version = "0.3.0-dev"
 dependencies = [
  "pretty_assertions",
  "telaio-app",
@@ -4954,14 +4954,14 @@ dependencies = [
 
 [[package]]
 name = "ollada-core"
-version = "0.2.1"
+version = "0.3.0-dev"
 dependencies = [
  "pretty_assertions",
 ]
 
 [[package]]
 name = "ollada-image"
-version = "0.2.1"
+version = "0.3.0-dev"
 dependencies = [
  "arboard",
  "chrono",
